@@ -87,60 +87,6 @@ Daftar dependensi dan versi library dicantumkan dalam file `requirements.txt`. I
 pip install -r requirements.txt
 ```
 
-### Struktur Direktori Proyek
-
-Struktur direktori yang digunakan untuk mengorganisasi berkas proyek adalah sebagai berikut:
-
-```text
-Jaya-Jaya-Maju/
-├── data/
-│   └── employee_data.csv
-├── notebook/
-│   ├── Analisis_Attrition.ipynb
-│   └── Prediksi_Attrition.ipynb
-├── prediction/
-│   ├── predict_attrition.py
-│   └── model_best_lr.pkl
-├── dashboard/
-│   └── Employee_Attrition_Dashboard.pdf
-├── requirements.txt
-└── README.md
-```
-
-Keterangan:
-- `Analisis_Attrition.ipynb`: Notebook untuk proses data understanding dan exploratory data analysis.
-- `Prediksi_Attrition.ipynb`: Notebook untuk preprocessing, training, hyperparameter tuning, dan evaluasi model.
-- `predict_attrition.py`: Script Python untuk menjalankan prediksi employee attrition.
-- `model_best_lr.pkl`: File model Logistic Regression beserta objek preprocessing yang telah disimpan.
-- `requirements.txt`: Daftar library yang dibutuhkan beserta versinya.
-- `README.md`: Dokumentasi proyek dan panduan penggunaan model.
-
-## Business Dashboard
-
-Business dashboard yang dibuat diberi nama **Employee Attrition Dashboard (Jaya Jaya Maju)**. Dashboard ini dirancang untuk membantu departemen Human Resources memantau kondisi employee attrition dan mengidentifikasi karakteristik karyawan yang memiliki tingkat attrition lebih tinggi.
-
-Dashboard menyajikan beberapa indikator utama, yaitu:
-
-1. **Total Karyawan dalam Dataset Analisis:** Menampilkan jumlah karyawan yang memiliki data Attrition lengkap, yaitu 1.058 karyawan.
-2. **Karyawan Aktif:** Menampilkan jumlah karyawan yang tidak mengalami attrition, yaitu 879 karyawan.
-3. **Karyawan Keluar:** Menampilkan jumlah karyawan yang mengalami attrition, yaitu 179 karyawan.
-4. **Attrition Rate:** Menampilkan persentase karyawan yang meninggalkan perusahaan, yaitu 16,92%.
-
-Selain indikator utama tersebut, dashboard juga dilengkapi dengan beberapa visualisasi untuk membantu mengidentifikasi faktor-faktor yang berkaitan dengan employee attrition, antara lain:
-
-- **Attrition berdasarkan Status Lembur (Overtime):** Membandingkan tingkat attrition antara karyawan yang melakukan lembur dan yang tidak melakukan lembur. Karyawan yang melakukan lembur memiliki tingkat attrition lebih tinggi.
-- **Attrition berdasarkan Intensitas Perjalanan Dinas:** Menampilkan perbandingan attrition berdasarkan frekuensi perjalanan dinas. Karyawan dengan kategori Travel_Frequently menunjukkan tingkat attrition yang lebih tinggi.
-- **Attrition berdasarkan Departemen:** Membandingkan tingkat attrition pada departemen Sales, Human Resources, serta Research & Development. Departemen Sales memiliki tingkat attrition tertinggi.
-- **Attrition berdasarkan Peran Pekerjaan:** Menampilkan tingkat attrition berdasarkan jabatan karyawan. Sales Representative merupakan salah satu posisi dengan tingkat attrition paling tinggi.
-- **Attrition berdasarkan Lama Bekerja:** Menampilkan hubungan antara masa kerja karyawan di perusahaan dengan tingkat attrition.
-- **Attrition berdasarkan Bidang Pendidikan:** Membandingkan tingkat attrition berdasarkan latar belakang pendidikan karyawan.
-- **Attrition berdasarkan Kepuasan Lingkungan Kerja:** Menampilkan tingkat attrition berdasarkan tingkat kepuasan lingkungan kerja. Karyawan dengan tingkat kepuasan rendah menunjukkan tingkat attrition lebih tinggi.
-- **Attrition berdasarkan Lama Bekerja pada Posisi Saat Ini:** Memvisualisasikan tingkat attrition berdasarkan lamanya karyawan menempati posisi pekerjaan saat ini.
-
-Melalui dashboard tersebut, departemen HR dapat memperoleh gambaran mengenai kondisi attrition perusahaan, mengetahui kelompok karyawan yang membutuhkan perhatian lebih, serta menentukan prioritas dalam menyusun strategi retensi karyawan.
-
-**Link Dashboard:** Tambahkan tautan dashboard yang telah dipublikasikan apabila tersedia. Jika dashboard hanya diserahkan dalam bentuk PDF, sertakan file PDF tersebut pada submission.
-
 ## Machine Learning Model dan Cara Penggunaan
 
 Selain analisis dan business dashboard, proyek ini juga menghasilkan model machine learning menggunakan algoritma **Logistic Regression** untuk membantu mengidentifikasi karyawan yang berpotensi mengalami attrition.
