@@ -119,6 +119,7 @@ import joblib
 
 artifact = {
     'model': best_lr,
+    'encoder': encoder,
     'scaler': scaler,
     'feature_names': X_train.columns.tolist(),
     'numerical_features': numerical_features,
