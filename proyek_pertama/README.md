@@ -198,7 +198,7 @@ Angka tersebut hanya ilustrasi format output. Hasil aktual bergantung pada data 
 
 - Seluruh fitur yang dibutuhkan model harus tersedia pada data input.
 - Nama kolom dan kategori harus mengikuti penamaan yang digunakan saat training.
-- Scaler yang digunakan saat prediksi harus merupakan scaler hasil training, bukan scaler yang di-*fit* ulang menggunakan data baru.
+- Scaler yang digunakan saat prediksi harus merupakan scaler hasil training, bukan scaler yang di-*fit* ulang dengan data baru.
 - Probabilitas merupakan estimasi model, bukan kepastian bahwa seorang karyawan akan keluar.
 - Hasil prediksi sebaiknya digunakan sebagai alat bantu HR untuk menentukan tindak lanjut, bukan sebagai satu-satunya dasar pengambilan keputusan terhadap karyawan.
 
