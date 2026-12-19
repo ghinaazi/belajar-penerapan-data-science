@@ -91,7 +91,7 @@ pip install -r requirements.txt
 
 Selain analisis dan business dashboard, proyek ini juga menghasilkan model machine learning menggunakan algoritma **Logistic Regression** untuk membantu mengidentifikasi karyawan yang berpotensi mengalami attrition.
 
-Proses analisis, pelatihan model, hyperparameter tuning, dan evaluasi dilakukan melalui notebook `Prediksi_Attrition.ipynb`. Untuk memudahkan penggunaan model di luar notebook, disediakan script Python bernama `predict_attrition.py`.
+Proses analisis, pelatihan model, hyperparameter tuning, dan evaluasi dilakukan melalui notebook `notebook_attrition.ipynb`. Untuk memudahkan penggunaan model di luar notebook, disediakan script Python bernama `predict_attrition.py`.
 
 ### File yang Dibutuhkan
 
@@ -200,6 +200,28 @@ Angka tersebut hanya ilustrasi format output. Hasil aktual bergantung pada data 
 - Scaler yang digunakan saat prediksi harus merupakan scaler hasil training, bukan scaler yang di-*fit* ulang menggunakan data baru.
 - Probabilitas merupakan estimasi model, bukan kepastian bahwa seorang karyawan akan keluar.
 - Hasil prediksi sebaiknya digunakan sebagai alat bantu HR untuk menentukan tindak lanjut, bukan sebagai satu-satunya dasar pengambilan keputusan terhadap karyawan.
+
+## Business Dashboard
+Business dashboard yang dibuat diberi nama Employee Attrition Dashboard (Jaya Jaya Maju). Dashboard ini dirancang untuk membantu departemen Human Resources memantau kondisi employee attrition dan mengidentifikasi karakteristik karyawan yang memiliki tingkat attrition lebih tinggi.
+
+Dashboard menyajikan beberapa indikator utama, yaitu:
+1. Total Karyawan dalam Dataset Analisis: Menampilkan jumlah karyawan yang memiliki data Attrition lengkap, yaitu 1.058 karyawan.
+2. Karyawan Aktif: Menampilkan jumlah karyawan yang tidak mengalami attrition, yaitu 879 karyawan.
+3. Karyawan Keluar: Menampilkan jumlah karyawan yang mengalami attrition, yaitu 179 karyawan.
+4. Attrition Rate: Menampilkan persentase karyawan yang meninggalkan perusahaan, yaitu 16,92%.
+
+Selain indikator utama tersebut, dashboard juga dilengkapi dengan beberapa visualisasi untuk membantu mengidentifikasi faktor-faktor yang berkaitan dengan employee attrition, antara lain:
+- Attrition berdasarkan Status Lembur (Overtime): Membandingkan tingkat attrition antara karyawan yang melakukan lembur dan yang tidak melakukan lembur. Karyawan yang melakukan lembur memiliki tingkat attrition lebih tinggi.
+- Attrition berdasarkan Intensitas Perjalanan Dinas: Menampilkan perbandingan attrition berdasarkan frekuensi perjalanan dinas. Karyawan dengan kategori Travel_Frequently menunjukkan tingkat attrition yang lebih tinggi.
+- Attrition berdasarkan Departemen: Membandingkan tingkat attrition pada departemen Sales, Human Resources, serta Research & Development. Departemen Sales memiliki tingkat attrition tertinggi.
+- Attrition berdasarkan Peran Pekerjaan: Menampilkan tingkat attrition berdasarkan jabatan karyawan. Sales Representative merupakan salah satu posisi dengan tingkat attrition paling tinggi.
+- Attrition berdasarkan Lama Bekerja: Menampilkan hubungan antara masa kerja karyawan di perusahaan dengan tingkat attrition.
+- Attrition berdasarkan Bidang Pendidikan: Membandingkan tingkat attrition berdasarkan latar belakang pendidikan karyawan.
+- Attrition berdasarkan Kepuasan Lingkungan Kerja: Menampilkan tingkat attrition berdasarkan tingkat kepuasan lingkungan kerja. Karyawan dengan tingkat kepuasan rendah menunjukkan tingkat attrition lebih tinggi.
+- Attrition berdasarkan Lama Bekerja pada Posisi Saat Ini: Memvisualisasikan tingkat attrition berdasarkan lamanya karyawan menempati posisi pekerjaan saat ini.
+Melalui dashboard tersebut, departemen HR dapat memperoleh gambaran mengenai kondisi attrition perusahaan, mengetahui kelompok karyawan yang membutuhkan perhatian lebih, serta menentukan prioritas dalam menyusun strategi retensi karyawan.
+
+Link Dashboard: https://datastudio.google.com/reporting/69c0bd7a-5a5b-4b6d-8f9b-8e3a75d69871
 
 ## Conclusion
 
