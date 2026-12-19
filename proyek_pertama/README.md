@@ -50,7 +50,7 @@ Untuk menyelesaikan permasalahan tersebut, cakupan proyek yang dilakukan meliput
    - Melakukan hyperparameter tuning menggunakan GridSearchCV dengan Stratified 5-Fold Cross Validation.
    - Mengevaluasi performa model menggunakan Accuracy, Precision, Recall, F1-Score, dan ROC-AUC.
    - Mengidentifikasi fitur yang memiliki hubungan paling kuat dengan kecenderungan employee attrition berdasarkan koefisien Logistic Regression.
-   - Menyimpan model terbaik untuk digunakan dalam proses prediksi karyawan baru.
+   - Menyimpan model terbaik beserta objek preprocessing yang diperlukan untuk digunakan dalam proses prediksi karyawan baru.
 
 5. **Business Dashboard**
    - Membuat dashboard untuk memantau jumlah karyawan, jumlah karyawan aktif, jumlah karyawan yang keluar, dan attrition rate.
@@ -73,30 +73,55 @@ Setelah proses tersebut, diperoleh 1.058 data yang digunakan dalam analisis dan 
 
 **Setup Environment:**
 
-Proyek ini dikerjakan menggunakan Google Colab dengan bahasa pemrograman Python. Beberapa library yang digunakan antara lain:
+Proyek ini dikerjakan menggunakan bahasa pemrograman Python dengan Google Colab sebagai lingkungan pengembangan (*development environment*). Library yang digunakan antara lain:
 
 - Pandas dan NumPy untuk manipulasi dan pengolahan data.
 - Matplotlib dan Seaborn untuk visualisasi data.
-- Scikit-learn untuk preprocessing, pemodelan, hyperparameter tuning, dan evaluasi model.
+- Scikit-learn untuk preprocessing, Logistic Regression, hyperparameter tuning, dan evaluasi model.
 - Imbalanced-learn untuk menangani ketidakseimbangan kelas menggunakan SMOTE.
-- XGBoost dan SHAP sebagai library pendukung eksplorasi pemodelan dan interpretasi.
-- Joblib untuk menyimpan model machine learning dan preprocessing.
+- Joblib untuk menyimpan dan memuat model machine learning beserta objek preprocessing.
 
-Instalasi library yang dibutuhkan dapat dilakukan menggunakan perintah berikut:
+Daftar dependensi dan versi library dicantumkan dalam file `requirements.txt`. Instalasi dapat dilakukan menggunakan perintah berikut:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Library yang digunakan kemudian diimpor ke dalam notebook sebelum proses analisis dan pemodelan dilakukan.
+### Struktur Direktori Proyek
+
+Struktur direktori yang digunakan untuk mengorganisasi berkas proyek adalah sebagai berikut:
+
+```text
+Jaya-Jaya-Maju/
+├── data/
+│   └── employee_data.csv
+├── notebook/
+│   ├── Analisis_Attrition.ipynb
+│   └── Prediksi_Attrition.ipynb
+├── prediction/
+│   ├── predict_attrition.py
+│   └── model_best_lr.pkl
+├── dashboard/
+│   └── Employee_Attrition_Dashboard.pdf
+├── requirements.txt
+└── README.md
+```
+
+Keterangan:
+- `Analisis_Attrition.ipynb`: Notebook untuk proses data understanding dan exploratory data analysis.
+- `Prediksi_Attrition.ipynb`: Notebook untuk preprocessing, training, hyperparameter tuning, dan evaluasi model.
+- `predict_attrition.py`: Script Python untuk menjalankan prediksi employee attrition.
+- `model_best_lr.pkl`: File model Logistic Regression beserta objek preprocessing yang telah disimpan.
+- `requirements.txt`: Daftar library yang dibutuhkan beserta versinya.
+- `README.md`: Dokumentasi proyek dan panduan penggunaan model.
 
 ## Business Dashboard
 
-Business dashboard yang dibuat diberi nama **Employee Attrition Dashboard (PT Maju Maju Jaya)**. Dashboard ini dirancang untuk membantu departemen Human Resources memantau kondisi employee attrition dan mengidentifikasi karakteristik karyawan yang memiliki tingkat attrition lebih tinggi.
+Business dashboard yang dibuat diberi nama **Employee Attrition Dashboard (Jaya Jaya Maju)**. Dashboard ini dirancang untuk membantu departemen Human Resources memantau kondisi employee attrition dan mengidentifikasi karakteristik karyawan yang memiliki tingkat attrition lebih tinggi.
 
 Dashboard menyajikan beberapa indikator utama, yaitu:
 
-1. **Total Karyawan Keseluruhan:** Menampilkan jumlah karyawan yang memiliki data Attrition lengkap, yaitu 1.058 karyawan.
+1. **Total Karyawan dalam Dataset Analisis:** Menampilkan jumlah karyawan yang memiliki data Attrition lengkap, yaitu 1.058 karyawan.
 2. **Karyawan Aktif:** Menampilkan jumlah karyawan yang tidak mengalami attrition, yaitu 879 karyawan.
 3. **Karyawan Keluar:** Menampilkan jumlah karyawan yang mengalami attrition, yaitu 179 karyawan.
 4. **Attrition Rate:** Menampilkan persentase karyawan yang meninggalkan perusahaan, yaitu 16,92%.
@@ -113,6 +138,122 @@ Selain indikator utama tersebut, dashboard juga dilengkapi dengan beberapa visua
 - **Attrition berdasarkan Lama Bekerja pada Posisi Saat Ini:** Memvisualisasikan tingkat attrition berdasarkan lamanya karyawan menempati posisi pekerjaan saat ini.
 
 Melalui dashboard tersebut, departemen HR dapat memperoleh gambaran mengenai kondisi attrition perusahaan, mengetahui kelompok karyawan yang membutuhkan perhatian lebih, serta menentukan prioritas dalam menyusun strategi retensi karyawan.
+
+**Link Dashboard:** Tambahkan tautan dashboard yang telah dipublikasikan apabila tersedia. Jika dashboard hanya diserahkan dalam bentuk PDF, sertakan file PDF tersebut pada submission.
+
+## Machine Learning Model dan Cara Penggunaan
+
+Selain analisis dan business dashboard, proyek ini juga menghasilkan model machine learning menggunakan algoritma **Logistic Regression** untuk membantu mengidentifikasi karyawan yang berpotensi mengalami attrition.
+
+Proses analisis, pelatihan model, hyperparameter tuning, dan evaluasi dilakukan melalui notebook `Prediksi_Attrition.ipynb`. Untuk memudahkan penggunaan model di luar notebook, disediakan script Python bernama `predict_attrition.py`.
+
+### File yang Dibutuhkan
+
+Pastikan file berikut tersedia dalam satu folder:
+
+```text
+prediction/
+├── predict_attrition.py
+└── model_best_lr.pkl
+```
+
+Keterangan:
+
+- `predict_attrition.py`: Script Python untuk melakukan preprocessing input dan menjalankan prediksi.
+- `model_best_lr.pkl`: File artefak yang berisi model Logistic Regression, scaler, nama fitur, serta daftar fitur numerik dan kategorikal.
+
+### Menyimpan Model dari Google Colab
+
+Setelah proses training dan hyperparameter tuning selesai, simpan model terbaik beserta objek preprocessing yang digunakan pada saat training.
+
+Contoh kode berikut mengasumsikan objek model, scaler, dan daftar fitur telah tersedia dengan nama variabel yang sesuai di notebook:
+
+```python
+import joblib
+
+artifact = {
+    'model': best_lr,
+    'scaler': scaler,
+    'feature_names': X_train.columns.tolist(),
+    'numerical_features': numerical_features,
+    'categorical_features': categorical_features
+}
+
+joblib.dump(artifact, 'model_best_lr.pkl')
+```
+
+Unduh file model dari Google Colab menggunakan perintah:
+
+```python
+from google.colab import files
+
+files.download('model_best_lr.pkl')
+```
+
+Setelah berhasil diunduh, letakkan file `model_best_lr.pkl` di folder yang sama dengan `predict_attrition.py`.
+
+**Catatan:** Nama variabel dan susunan preprocessing pada kode ekspor harus disesuaikan dengan implementasi aktual di notebook. Objek model, scaler, daftar fitur, serta proses encoding yang digunakan saat prediksi harus sama dengan yang digunakan saat training.
+
+### Persiapan Environment untuk Prediksi
+
+Pastikan Python dan seluruh library pada `requirements.txt` telah terinstal. Buka terminal pada folder proyek, kemudian jalankan:
+
+```bash
+pip install -r requirements.txt
+```
+
+### Menjalankan Prediksi
+
+Script `predict_attrition.py` telah menyediakan data contoh melalui variabel `SAMPLE_DATA`. Data tersebut dapat diubah sesuai dengan karakteristik karyawan yang ingin diprediksi.
+
+Untuk menjalankan prediksi, buka terminal pada folder `prediction`, kemudian jalankan perintah berikut:
+
+```bash
+python predict_attrition.py
+```
+
+Apabila ingin melakukan prediksi terhadap karyawan lain, ubah nilai pada variabel `SAMPLE_DATA` di dalam file `predict_attrition.py` sesuai dengan data karyawan yang ingin dianalisis. Setelah itu, jalankan kembali script menggunakan perintah yang sama.
+
+Pastikan seluruh fitur yang dibutuhkan model tersedia dan menggunakan nama kolom serta kategori yang sesuai dengan proses preprocessing pada notebook training.
+
+### Alur Prediksi
+
+Proses prediksi employee attrition melalui script Python dilakukan dengan tahapan berikut:
+
+1. Script memuat file `model_best_lr.pkl` yang berisi model Logistic Regression dan objek preprocessing.
+2. Data karakteristik karyawan diambil dari variabel `SAMPLE_DATA`.
+3. Fitur kategorikal diubah menggunakan One-Hot Encoding.
+4. Kolom input disesuaikan dengan nama dan urutan fitur yang digunakan pada proses training.
+5. Fitur numerik distandardisasi menggunakan scaler hasil training.
+6. Model Logistic Regression menghasilkan kelas prediksi dan probabilitas untuk masing-masing kelas.
+7. Hasil prediksi ditampilkan melalui terminal.
+
+### Output Prediksi
+
+Script akan menampilkan hasil prediksi berupa:
+
+- **Hasil Prediksi:** Kategori karyawan, yaitu `Berpotensi Attrition` atau `Tidak Berpotensi Attrition`.
+- **Probabilitas Tidak Attrition:** Probabilitas model untuk kelas 0.
+- **Probabilitas Attrition:** Probabilitas model untuk kelas 1.
+
+Contoh format output:
+
+```text
+=== HASIL PREDIKSI EMPLOYEE ATTRITION ===
+Prediksi                    : Tidak Berpotensi Attrition
+Probabilitas tidak attrition: 91.81%
+Probabilitas attrition      : 8.19%
+```
+
+Angka tersebut hanya ilustrasi format output. Hasil aktual bergantung pada data input dan file model yang digunakan.
+
+**Catatan Penggunaan Model:**
+
+- Seluruh fitur yang dibutuhkan model harus tersedia pada data input.
+- Nama kolom dan kategori harus mengikuti penamaan yang digunakan saat training.
+- Scaler yang digunakan saat prediksi harus merupakan scaler hasil training, bukan scaler yang di-*fit* ulang menggunakan data baru.
+- Probabilitas merupakan estimasi model, bukan kepastian bahwa seorang karyawan akan keluar.
+- Hasil prediksi sebaiknya digunakan sebagai alat bantu HR untuk menentukan tindak lanjut, bukan sebagai satu-satunya dasar pengambilan keputusan terhadap karyawan.
 
 ## Conclusion
 
@@ -132,7 +273,7 @@ Berdasarkan hasil analisis terhadap 1.058 data karyawan yang memiliki label Attr
 
 Secara keseluruhan, proyek ini menghasilkan analisis faktor-faktor yang berkaitan dengan employee attrition, model klasifikasi untuk membantu proses identifikasi karyawan berisiko, serta business dashboard sebagai media monitoring. Hasil tersebut diharapkan dapat mendukung perusahaan dalam menyusun strategi pengelolaan sumber daya manusia yang lebih efektif.
 
-### Rekomendasi Action Items 
+### Rekomendasi Action Items
 
 Berdasarkan hasil analisis dan pemodelan, terdapat beberapa rekomendasi tindakan yang dapat dipertimbangkan oleh perusahaan:
 
