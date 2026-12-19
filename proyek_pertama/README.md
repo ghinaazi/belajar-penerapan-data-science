@@ -231,9 +231,9 @@ Berdasarkan hasil analisis terhadap 1.058 data karyawan yang memiliki label Attr
 
 2. **Terdapat beberapa karakteristik yang berkaitan dengan tingginya attrition.** Berdasarkan hasil EDA, karyawan yang melakukan lembur (OverTime = Yes), memiliki intensitas perjalanan dinas yang tinggi (Travel_Frequently), bekerja pada departemen Sales, serta memiliki tingkat kepuasan lingkungan kerja yang rendah menunjukkan tingkat attrition yang relatif lebih tinggi.
 
-3. **Model Logistic Regression berhasil dibangun untuk memprediksi employee attrition.** Berdasarkan hasil hyperparameter tuning menggunakan GridSearchCV, diperoleh parameter terbaik dengan nilai C = 10, solver = liblinear, penalty = l2, dan class_weight = None.
+3. **Model Logistic Regression berhasil dibangun untuk memprediksi employee attrition.** Berdasarkan hasil hyperparameter tuning menggunakan GridSearchCV, diperoleh parameter terbaik dengan nilai C = 100, solver = lbfgs, penalty = l2, dan class_weight = None.
 
-4. **Model memperoleh Accuracy sebesar 84,91% dan ROC-AUC sebesar 0,8227.** Hasil tersebut menunjukkan bahwa model memiliki kemampuan klasifikasi yang cukup baik secara keseluruhan dan mampu membedakan karyawan yang mengalami attrition dengan yang tidak mengalami attrition. Namun, nilai Recall untuk kelas attrition masih sebesar 44%, sehingga kemampuan model dalam mendeteksi seluruh karyawan yang benar-benar mengalami attrition masih perlu ditingkatkan.
+4. **Model memperoleh Accuracy sebesar 80,81% dan ROC-AUC sebesar 0.7597.** Hasil tersebut menunjukkan bahwa model memiliki kemampuan klasifikasi yang cukup baik secara keseluruhan dan mampu membedakan karyawan yang mengalami attrition dengan yang tidak mengalami attrition. 
 
 5. **Beberapa fitur menunjukkan hubungan dengan kecenderungan employee attrition berdasarkan koefisien Logistic Regression.** Fitur OverTime_Yes memiliki koefisien positif paling tinggi, yang menunjukkan bahwa karyawan yang melakukan lembur memiliki kecenderungan odds attrition lebih tinggi dibandingkan karyawan yang tidak melakukan lembur. MonthlyIncome juga memiliki koefisien positif. Sementara itu, TotalWorkingYears, EnvironmentSatisfaction, dan BusinessTravel_Travel_Rarely memiliki koefisien negatif, yang mengindikasikan hubungan dengan kecenderungan odds attrition yang lebih rendah. Selain itu, JobRole_Human Resources dan JobRole_Research Director juga menunjukkan koefisien negatif yang relatif besar dibandingkan kategori referensinya.
 
@@ -260,7 +260,3 @@ Berdasarkan hasil analisis dan pemodelan, terdapat beberapa rekomendasi tindakan
 7. **Memanfaatkan model machine learning sebagai sistem peringatan dini.** Model Logistic Regression dapat digunakan sebagai alat bantu untuk mengidentifikasi karyawan yang memiliki probabilitas attrition tinggi. Namun, hasil prediksi sebaiknya tidak dijadikan satu-satunya dasar pengambilan keputusan. HR perlu melakukan evaluasi dan pendekatan lebih lanjut kepada karyawan yang teridentifikasi memiliki risiko attrition.
 
 8. **Melakukan monitoring secara berkala melalui business dashboard.** Departemen HR disarankan untuk memperbarui data secara berkala dan memantau perubahan attrition rate agar efektivitas strategi retensi karyawan dapat dievaluasi secara berkelanjutan.
-
-6. **Memanfaatkan model machine learning sebagai sistem peringatan dini.** Model Logistic Regression dapat digunakan sebagai alat bantu untuk mengidentifikasi karyawan yang memiliki probabilitas attrition tinggi. Namun, hasil prediksi sebaiknya tidak dijadikan satu-satunya dasar pengambilan keputusan. HR perlu melakukan evaluasi dan pendekatan lebih lanjut kepada karyawan yang teridentifikasi memiliki risiko attrition.
-
-7. **Melakukan monitoring secara berkala melalui business dashboard.** Departemen HR disarankan untuk memperbarui data secara berkala dan memantau perubahan attrition rate agar efektivitas strategi retensi karyawan dapat dievaluasi secara berkelanjutan.
