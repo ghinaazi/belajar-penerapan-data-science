@@ -85,7 +85,7 @@ Proyek ini dikerjakan menggunakan Google Colab dengan bahasa pemrograman Python.
 Instalasi library yang dibutuhkan dapat dilakukan menggunakan perintah berikut:
 
 ```bash
-pip install pandas numpy matplotlib seaborn scikit-learn imbalanced-learn xgboost shap joblib
+pip install -r requirements.txt
 ```
 
 Library yang digunakan kemudian diimpor ke dalam notebook sebelum proses analisis dan pemodelan dilakukan.
@@ -132,7 +132,7 @@ Berdasarkan hasil analisis terhadap 1.058 data karyawan yang memiliki label Attr
 
 Secara keseluruhan, proyek ini menghasilkan analisis faktor-faktor yang berkaitan dengan employee attrition, model klasifikasi untuk membantu proses identifikasi karyawan berisiko, serta business dashboard sebagai media monitoring. Hasil tersebut diharapkan dapat mendukung perusahaan dalam menyusun strategi pengelolaan sumber daya manusia yang lebih efektif.
 
-### Rekomendasi Action Items (Optional)
+### Rekomendasi Action Items 
 
 Berdasarkan hasil analisis dan pemodelan, terdapat beberapa rekomendasi tindakan yang dapat dipertimbangkan oleh perusahaan:
 
