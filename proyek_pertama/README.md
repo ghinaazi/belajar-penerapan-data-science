@@ -227,7 +227,7 @@ Link Dashboard: https://datastudio.google.com/reporting/69c0bd7a-5a5b-4b6d-8f9b-
 
 Berdasarkan hasil analisis terhadap 1.058 data karyawan yang memiliki label Attrition lengkap, diperoleh beberapa kesimpulan sebagai berikut:
 
-1. **Tingkat employee attrition masih tergolong tinggi.** Sebanyak 179 karyawan mengalami attrition dari total 1.058 karyawan, sehingga menghasilkan attrition rate sebesar 16,92%. Hal ini menunjukkan perlunya perhatian lebih dari departemen HR untuk meningkatkan retensi karyawan.
+1. **Tingkat employee attrition masih perlu menjadi perhatian perusahaan.** Sebanyak 179 karyawan mengalami attrition dari total 1.058 karyawan, sehingga menghasilkan attrition rate sebesar 16,92%. Hal ini menunjukkan perlunya perhatian lebih dari departemen HR untuk meningkatkan retensi karyawan.
 
 2. **Terdapat beberapa karakteristik yang berkaitan dengan tingginya attrition.** Berdasarkan hasil EDA, karyawan yang melakukan lembur (OverTime = Yes), memiliki intensitas perjalanan dinas yang tinggi (Travel_Frequently), bekerja pada departemen Sales, serta memiliki tingkat kepuasan lingkungan kerja yang rendah menunjukkan tingkat attrition yang relatif lebih tinggi.
 
@@ -235,7 +235,7 @@ Berdasarkan hasil analisis terhadap 1.058 data karyawan yang memiliki label Attr
 
 4. **Model memperoleh Accuracy sebesar 84,91% dan ROC-AUC sebesar 0,8227.** Hasil tersebut menunjukkan bahwa model memiliki kemampuan klasifikasi yang cukup baik secara keseluruhan dan mampu membedakan karyawan yang mengalami attrition dengan yang tidak mengalami attrition. Namun, nilai Recall untuk kelas attrition masih sebesar 44%, sehingga kemampuan model dalam mendeteksi seluruh karyawan yang benar-benar mengalami attrition masih perlu ditingkatkan.
 
-5. **Beberapa fitur memiliki hubungan yang kuat dengan kecenderungan attrition.** Berdasarkan koefisien Logistic Regression, fitur OverTime_Yes dan BusinessTravel_Travel_Frequently menunjukkan hubungan positif dengan kecenderungan attrition. Sementara itu, TotalWorkingYears, YearsInCurrentRole, dan EnvironmentSatisfaction menunjukkan hubungan negatif. Artinya, peningkatan pengalaman kerja, lama bekerja pada posisi saat ini, serta kepuasan lingkungan kerja berkaitan dengan kecenderungan attrition yang lebih rendah.
+5. **Beberapa fitur menunjukkan hubungan dengan kecenderungan employee attrition berdasarkan koefisien Logistic Regression.** Fitur OverTime_Yes memiliki koefisien positif paling tinggi, yang menunjukkan bahwa karyawan yang melakukan lembur memiliki kecenderungan odds attrition lebih tinggi dibandingkan karyawan yang tidak melakukan lembur. MonthlyIncome juga memiliki koefisien positif. Sementara itu, TotalWorkingYears, EnvironmentSatisfaction, dan BusinessTravel_Travel_Rarely memiliki koefisien negatif, yang mengindikasikan hubungan dengan kecenderungan odds attrition yang lebih rendah. Selain itu, JobRole_Human Resources dan JobRole_Research Director juga menunjukkan koefisien negatif yang relatif besar dibandingkan kategori referensinya.
 
 6. **Business dashboard dapat membantu proses monitoring employee attrition.** Informasi mengenai jumlah karyawan, attrition rate, serta karakteristik karyawan berdasarkan berbagai faktor pekerjaan dan kepuasan dapat digunakan departemen HR untuk menentukan area yang membutuhkan perhatian lebih.
 
@@ -253,7 +253,13 @@ Berdasarkan hasil analisis dan pemodelan, terdapat beberapa rekomendasi tindakan
 
 4. **Meningkatkan kepuasan lingkungan kerja.** Perusahaan dapat melakukan survei kepuasan karyawan secara berkala, menyediakan saluran komunikasi dan penyampaian keluhan, serta memperbaiki aspek lingkungan kerja yang dinilai kurang memuaskan.
 
-5. **Menyediakan program pengembangan karier.** Perusahaan dapat memberikan kesempatan pelatihan, peningkatan keterampilan, mentoring, dan promosi yang lebih transparan agar karyawan memiliki prospek karier yang jelas di dalam perusahaan.
+5. **Mengevaluasi sistem kompensasi dan pengembangan karier.** Perusahaan dapat meninjau kesesuaian kompensasi dengan tanggung jawab dan beban kerja karyawan, serta menyediakan kesempatan pelatihan, peningkatan keterampilan, mentoring, dan promosi yang lebih transparan agar karyawan memiliki prospek karier yang jelas.
+
+6. **Memperhatikan kebutuhan karyawan berdasarkan jabatan dan pengalaman kerja.** Perusahaan dapat melakukan evaluasi retensi berdasarkan karakteristik setiap jabatan, serta memberikan dukungan pengembangan karier yang sesuai dengan pengalaman dan kebutuhan karyawan.
+
+7. **Memanfaatkan model machine learning sebagai sistem peringatan dini.** Model Logistic Regression dapat digunakan sebagai alat bantu untuk mengidentifikasi karyawan yang memiliki probabilitas attrition tinggi. Namun, hasil prediksi sebaiknya tidak dijadikan satu-satunya dasar pengambilan keputusan. HR perlu melakukan evaluasi dan pendekatan lebih lanjut kepada karyawan yang teridentifikasi memiliki risiko attrition.
+
+8. **Melakukan monitoring secara berkala melalui business dashboard.** Departemen HR disarankan untuk memperbarui data secara berkala dan memantau perubahan attrition rate agar efektivitas strategi retensi karyawan dapat dievaluasi secara berkelanjutan.
 
 6. **Memanfaatkan model machine learning sebagai sistem peringatan dini.** Model Logistic Regression dapat digunakan sebagai alat bantu untuk mengidentifikasi karyawan yang memiliki probabilitas attrition tinggi. Namun, hasil prediksi sebaiknya tidak dijadikan satu-satunya dasar pengambilan keputusan. HR perlu melakukan evaluasi dan pendekatan lebih lanjut kepada karyawan yang teridentifikasi memiliki risiko attrition.
 
