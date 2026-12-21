@@ -34,6 +34,13 @@ except Exception as exc:
     st.error(f"Gagal memuat model: {exc}")
     st.stop()
 
+st.write("Jumlah fitur model:", len(model.feature_names_in_))
+st.write("Fitur pada model:")
+st.write(list(model.feature_names_in_))
+
+st.write("Fitur pada aplikasi:")
+st.write(FEATURES)
+
 
 # =========================================================
 # DAFTAR FITUR
@@ -187,12 +194,17 @@ except Exception as exc:
 # Memastikan fitur model sesuai dengan 10 fitur aplikasi
 model_features = list(model.feature_names_in_)
 
-if model_features != FEATURES:
-    st.error(
-        "Urutan atau daftar fitur model tidak sesuai dengan "
-        "10 fitur yang digunakan aplikasi. Pastikan model "
-        "dilatih menggunakan fitur yang sama dan urutannya sesuai."
-    )
+model_features = list(model.feature_names_in_)
+
+if set(model_features) != set(FEATURES):
+    st.error("Fitur model tidak sesuai dengan fitur aplikasi.")
+
+    st.write("Fitur yang tidak ada di aplikasi:",
+             list(set(model_features) - set(FEATURES)))
+
+    st.write("Fitur tambahan di aplikasi:",
+             list(set(FEATURES) - set(model_features)))
+
     st.stop()
 
 
