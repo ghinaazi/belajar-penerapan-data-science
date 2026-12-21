@@ -242,6 +242,9 @@ with st.form("prediction_form"):
         "Curricular_units_2nd_sem_grade":
             "Nilai rata-rata - semester 2",
 
+        "Curricular_units_1st_sem_grade":
+            "Nilai rata-rata - semester 1",
+
         "Unemployment_rate":
             "Tingkat pengangguran (%)"
     }
