@@ -65,17 +65,17 @@ Instalasi library yang digunakan:
 pip install pandas numpy matplotlib seaborn scikit-learn imbalanced-learn joblib streamlit huggingface_hub
 ```
 
+Untuk menginstal seluruh dependencies melalui file requirements.txt, jalankan perintah berikut pada terminal:
+
+```bash
+pip install -r requirements.txt
+```
+
 ## Business Dashboard
 
 Business dashboard dikembangkan untuk menyajikan informasi mengenai karakteristik dan kondisi mahasiswa Jaya Jaya Institut berdasarkan dataset yang digunakan. Dashboard ini bertujuan membantu institusi memahami distribusi status mahasiswa serta memperoleh insight dari berbagai aspek yang berkaitan dengan keberhasilan akademik.
 
-Melalui visualisasi data, pengguna dapat melihat informasi mengenai distribusi mahasiswa berdasarkan status akademik, karakteristik demografis, latar belakang pendidikan, serta performa akademik mahasiswa.
-
-Informasi tersebut diharapkan dapat membantu institusi mengidentifikasi pola dan memperoleh gambaran mengenai kondisi mahasiswa secara lebih menyeluruh, khususnya dalam memahami karakteristik mahasiswa yang mengalami dropout.
-
-**Link untuk mengakses Business Dashboard:**
-
-[Isi link dashboard di sini]
+**Link untuk mengakses Business Dashboard:** https://datastudio.google.com/reporting/a1368cc0-16b9-4e6e-b463-5f43cb5d63ce/page/WGnFG
 
 ## Menjalankan Sistem Machine Learning
 
@@ -140,9 +140,7 @@ https://huggingface.co/ghinaazi/model-prediksi-mahasiswa
 
 ## Conclusion
 
-Proyek ini dilakukan untuk membantu Jaya Jaya Institut mengatasi permasalahan tingginya jumlah mahasiswa yang mengalami dropout melalui pemanfaatan data dan teknologi machine learning. Melalui tahapan data understanding, data preprocessing, exploratory data analysis (EDA), visualisasi data, seleksi fitur, hingga pengembangan model klasifikasi, proyek ini menghasilkan informasi mengenai karakteristik mahasiswa dan pola yang berkaitan dengan status akademik mereka.
-
-Pada tahap seleksi fitur, digunakan 15 fitur terpilih yang merepresentasikan berbagai karakteristik mahasiswa. Fitur tersebut mencakup aktivitas dan performa akademik pada semester pertama maupun kedua, seperti jumlah mata kuliah yang berhasil diselesaikan dan nilai akademik; informasi penerimaan dan program studi; latar belakang pendidikan orang tua; pekerjaan ibu; status pembayaran biaya kuliah (`Tuition_fees_up_to_date`); serta status beasiswa.
+Proyek ini dilakukan untuk membantu Jaya Jaya Institut mengatasi permasalahan tingginya jumlah mahasiswa yang mengalami dropout melalui pemanfaatan data dan teknologi machine learning. Pada tahap seleksi fitur, digunakan 15 fitur terpilih yang merepresentasikan berbagai karakteristik mahasiswa. Fitur tersebut mencakup aktivitas dan performa akademik pada semester pertama maupun kedua, seperti jumlah mata kuliah yang berhasil diselesaikan dan nilai akademik; informasi penerimaan dan program studi; latar belakang pendidikan orang tua; pekerjaan ibu; status pembayaran biaya kuliah (`Tuition_fees_up_to_date`); serta status beasiswa.
 
 Berdasarkan hasil pengujian dan perbandingan model, **Random Forest dipilih sebagai model terbaik** untuk melakukan prediksi status mahasiswa. Model menghasilkan akurasi sebesar **78%** pada data pengujian sebanyak 885 data.
 
@@ -171,11 +169,5 @@ Selain itu, hasil analisis fitur menunjukkan bahwa jumlah mata kuliah yang berha
 3. **Memperhatikan status pembayaran biaya kuliah mahasiswa.**  
    Karena `Tuition_fees_up_to_date` memiliki kontribusi dalam prediksi model, institusi dapat mengidentifikasi mahasiswa yang mengalami kendala pembayaran dan mempertimbangkan pemberian informasi, konsultasi, atau bantuan finansial sesuai kebutuhan.
 
-4. **Meningkatkan kemampuan deteksi dini model.**  
-   Model selanjutnya dapat dikembangkan dengan mengevaluasi penggunaan fitur yang tersedia sejak semester pertama agar institusi dapat mengidentifikasi mahasiswa berisiko dropout lebih awal tanpa harus menunggu data semester kedua.
-
-5. **Meningkatkan performa prediksi kelas Enrolled.**  
-   Hasil evaluasi menunjukkan bahwa kelas Enrolled masih memiliki recall sebesar 37%. Oleh karena itu, diperlukan evaluasi lebih lanjut terhadap strategi penanganan ketidakseimbangan kelas, pemilihan fitur, dan konfigurasi hyperparameter agar model dapat membedakan kelas Enrolled dengan lebih baik.
-
-6. **Melakukan evaluasi dan pembaruan model secara berkala.**  
+4. **Melakukan evaluasi dan pembaruan model secara berkala.**  
    Model perlu dievaluasi menggunakan data mahasiswa terbaru untuk memastikan performanya tetap relevan. Perhatian khusus perlu diberikan pada peningkatan recall kelas Dropout agar semakin banyak mahasiswa yang berpotensi tidak menyelesaikan pendidikan dapat teridentifikasi.
