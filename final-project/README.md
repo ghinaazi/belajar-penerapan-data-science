@@ -43,7 +43,7 @@ Dataset memiliki variabel target `Status` yang terdiri atas tiga kategori, yaitu
 - **Enrolled**: Mahasiswa yang masih terdaftar atau sedang menempuh pendidikan.
 - **Graduate**: Mahasiswa yang telah menyelesaikan pendidikan.
 
-Sumber dataset: [Isi sumber dataset yang digunakan]
+Sumber dataset: https://github.com/dicodingacademy/dicoding_dataset/tree/main/students_performance
 
 ## Setup Environment
 
