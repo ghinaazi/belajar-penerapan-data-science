@@ -38,13 +38,6 @@ st.write("Jumlah fitur model:", len(model.feature_names_in_))
 st.write("Fitur pada model:")
 st.write(list(model.feature_names_in_))
 
-st.write("Fitur pada aplikasi:")
-st.write(FEATURES)
-
-
-# =========================================================
-# DAFTAR FITUR
-# =========================================================
 
 FEATURES = [
     "Curricular_units_2nd_sem_approved",
@@ -59,10 +52,9 @@ FEATURES = [
     "Fathers_occupation"
 ]
 
+st.write("Fitur pada aplikasi:")
+st.write(FEATURES)
 
-# =========================================================
-# LABEL KATEGORI UNTUK TAMPILAN
-# =========================================================
 
 application_mode_labels = {
     "1st phase - general contingent": "Tahap 1 - jalur umum",
@@ -145,10 +137,6 @@ def category_label(column, value):
     return str(value)
 
 
-# =========================================================
-# MENGAMBIL KATEGORI DARI ONE HOT ENCODER
-# =========================================================
-
 try:
     preprocessor = model.named_steps["preprocessor"]
 
@@ -217,10 +205,6 @@ st.info(
     "Pilihan kategori ditampilkan dengan label."
 )
 
-
-# =========================================================
-# FORM INPUT PREDIKSI
-# =========================================================
 
 with st.form("prediction_form"):
 
@@ -303,10 +287,6 @@ with st.form("prediction_form"):
                 )
 
 
-    # =====================================================
-    # INFORMASI PENDAFTARAN DAN PROGRAM STUDI
-    # =====================================================
-
     st.subheader("2. Informasi pendaftaran dan program studi")
 
     cat_values = {}
@@ -335,10 +315,7 @@ with st.form("prediction_form"):
                 key=col_name
             )
 
-
-    # =====================================================
-    # INFORMASI KELUARGA
-    # =====================================================
+    
 
     st.subheader("3. Informasi keluarga")
 
@@ -370,10 +347,6 @@ with st.form("prediction_form"):
             )
 
 
-    # =====================================================
-    # INFORMASI PEMBAYARAN
-    # =====================================================
-
     st.subheader("4. Informasi pembayaran")
 
     for col_name, label in [
@@ -403,9 +376,7 @@ with st.form("prediction_form"):
     )
 
 
-# =========================================================
-# PROSES PREDIKSI
-# =========================================================
+# Prediksi
 
 if submitted:
 
