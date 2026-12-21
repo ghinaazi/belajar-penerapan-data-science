@@ -42,6 +42,7 @@ Dataset memiliki variabel target `Status` yang terdiri atas tiga kategori, yaitu
 - **Dropout**: Mahasiswa yang tidak menyelesaikan pendidikannya.
 - **Enrolled**: Mahasiswa yang masih terdaftar atau sedang menempuh pendidikan.
 - **Graduate**: Mahasiswa yang telah menyelesaikan pendidikan.
+Akan tetapi, dalam analisis inim hanya akan digunakan 2 kategori, yaitu Dropout dan Graduate. 
 
 Sumber dataset: https://github.com/dicodingacademy/dicoding_dataset/tree/main/students_performance
 
@@ -110,17 +111,16 @@ Business dashboard dikembangkan untuk menyajikan informasi mengenai karakteristi
 
 Prototype sistem machine learning dikembangkan menggunakan Streamlit untuk melakukan prediksi status mahasiswa berdasarkan karakteristik yang dimasukkan oleh pengguna.
 
-Sistem menggunakan algoritma **Random Forest** sebagai model terbaik yang telah melalui tahapan preprocessing, seleksi fitur, pelatihan, dan evaluasi menggunakan data historis mahasiswa.
+Sistem menggunakan algoritma **SVM** sebagai model terbaik yang telah melalui tahapan preprocessing, seleksi fitur, pelatihan, dan evaluasi menggunakan data historis mahasiswa.
 
-Model menggunakan 15 fitur terpilih yang mencakup beberapa aspek, yaitu:
+Model menggunakan 10 fitur terpilih yang mencakup beberapa aspek, yaitu:
 
-- Aktivitas akademik mahasiswa pada semester pertama dan kedua.
-- Performa akademik dan nilai mahasiswa.
-- Metode penerimaan dan program studi.
-- Latar belakang pendidikan orang tua.
-- Pekerjaan ibu.
-- Status pembayaran biaya kuliah (`Tuition_fees_up_to_date`).
-- Status penerimaan beasiswa.
+- Aktivitas akademik: jumlah mata kuliah yang diambil dan diselesaikan mahasiswa pada semester pertama dan kedua.
+- Performa akademik: nilai rata-rata mahasiswa pada semester pertama dan kedua.
+- Status pembayaran biaya kuliah: ketepatan pembayaran biaya kuliah (Tuition_fees_up_to_date).
+- Program studi: program studi yang dipilih mahasiswa (Course).
+- Latar belakang pekerjaan orang tua: jenis pekerjaan ayah mahasiswa (Fathers_occupation).
+- Kondisi ekonomi: tingkat pengangguran (Unemployment_rate).
 
 Pengguna dapat memasukkan informasi yang dibutuhkan, kemudian sistem akan memproses input tersebut dan menghasilkan prediksi status mahasiswa ke dalam salah satu dari tiga kategori, yaitu **Dropout, Enrolled, atau Graduate**.
 
@@ -169,34 +169,45 @@ https://huggingface.co/ghinaazi/model-prediksi-mahasiswa
 
 ## Conclusion
 
-Proyek ini dilakukan untuk membantu Jaya Jaya Institut mengatasi permasalahan tingginya jumlah mahasiswa yang mengalami dropout melalui pemanfaatan data dan teknologi machine learning. Pada tahap seleksi fitur, digunakan 15 fitur terpilih yang merepresentasikan berbagai karakteristik mahasiswa. Fitur tersebut mencakup aktivitas dan performa akademik pada semester pertama maupun kedua, seperti jumlah mata kuliah yang berhasil diselesaikan dan nilai akademik; informasi penerimaan dan program studi; latar belakang pendidikan orang tua; pekerjaan ibu; status pembayaran biaya kuliah (`Tuition_fees_up_to_date`); serta status beasiswa.
+Proyek ini dilakukan untuk membantu Jaya Jaya Institut mengatasi permasalahan tingginya jumlah mahasiswa yang mengalami dropout melalui pemanfaatan data dan teknologi *machine learning*. Pada tahap seleksi fitur, digunakan 10 fitur terpilih yang merepresentasikan berbagai karakteristik mahasiswa. Fitur tersebut mencakup aktivitas akademik, seperti jumlah mata kuliah yang diambil dan berhasil diselesaikan pada semester pertama maupun kedua; performa akademik berupa nilai rata-rata pada kedua semester; status pembayaran biaya kuliah (`Tuition_fees_up_to_date`); program studi (`Course`); pekerjaan ayah (`Fathers_occupation`); serta kondisi ekonomi berupa tingkat pengangguran (`Unemployment_rate`).
 
-Berdasarkan hasil pengujian dan perbandingan model, **Random Forest dipilih sebagai model terbaik** untuk melakukan prediksi status mahasiswa. Model menghasilkan akurasi sebesar **78%** pada data pengujian sebanyak 885 data.
-
-Hasil evaluasi model berdasarkan classification report adalah sebagai berikut:
+Hasil evaluasi model berdasarkan *classification report* adalah sebagai berikut:
 
 | Kelas | Precision | Recall | F1-Score |
 |---|---:|---:|---:|
-| Dropout | 0.82 | 0.76 | 0.79 |
-| Enrolled | 0.52 | 0.37 | 0.43 |
-| Graduate | 0.81 | 0.93 | 0.87 |
-| **Macro Average** | **0.72** | **0.69** | **0.70** |
-| **Weighted Average** | **0.76** | **0.78** | **0.76** |
+| Dropout | 0.90 | 0.86 | 0.88 |
+| Graduate | 0.91 | 0.94 | 0.93 |
+| **Macro Average** | **0.91** | **0.90** | **0.90** |
+| **Weighted Average** | **0.91** | **0.91** | **0.91** |
 
-Secara keseluruhan, model memperoleh nilai **accuracy sebesar 0.78**, dengan macro average F1-score sebesar 0.70 dan weighted average F1-score sebesar 0.76. Berdasarkan hasil tersebut, model memiliki performa terbaik dalam mengenali mahasiswa dengan status Graduate, dengan recall sebesar 93% dan F1-score sebesar 0.87. Pada kelas Dropout, model memperoleh recall sebesar 76% dan F1-score sebesar 0.79. Sementara itu, kelas Enrolled masih menjadi tantangan karena hanya memperoleh recall sebesar 37% dan F1-score sebesar 0.43. Hal ini menunjukkan bahwa model masih perlu ditingkatkan dalam membedakan mahasiswa berstatus Enrolled dari dua kelas lainnya.
+Secara keseluruhan, model memperoleh nilai **accuracy sebesar 0.91**, dengan macro average F1-score sebesar 0.91 dan weighted average F1-score sebesar 0.91. Berdasarkan hasil tersebut, model memiliki performa yang baik dalam mengenali kedua kelas. Pada kelas `Dropout`, model memperoleh recall sebesar 85% dan F1-score sebesar 0.88. Artinya, model mampu mengidentifikasi sebagian besar mahasiswa yang benar-benar mengalami dropout. Sementara itu, pada kelas `Graduate`, model memperoleh recall sebesar 95% dan F1-score sebesar 0.93, yang menunjukkan kemampuan lebih tinggi dalam mengenali mahasiswa yang berhasil menyelesaikan pendidikan.
 
-Selain itu, hasil analisis fitur menunjukkan bahwa jumlah mata kuliah yang berhasil diselesaikan dan status pembayaran biaya kuliah (`Tuition_fees_up_to_date`) merupakan aspek penting yang berkaitan dengan prediksi status mahasiswa. Informasi tersebut dapat menjadi bahan pertimbangan institusi dalam memahami faktor-faktor yang berkaitan dengan keberhasilan akademik dan risiko dropout.
+Dropout rate di Jaya Jaya Institut adalah sebesar 32.12% (secara keseluruhan) dan 39.15 (jika dibandingkan dengan mahasiswa yang sudah lulus). Berdasarkan analisis fitur, dengan mengambil 10 fitur paling berpengaruh dengan Logistic Regression, diperoleh bagaimana kecenderungan mahasiswa yang Dropout sebagai berikut. 
+1. Performa Akademik Rendah
+Mahasiswa dengan kategori nilai akademik rendah memiliki dropout rate tertinggi, yaitu 90,7%. Hal ini menunjukkan bahwa rendahnya pencapaian akademik berkaitan erat dengan kecenderungan dropout.
+2. Jumlah Mata Kuliah yang Diluluskan Rendah
+Mahasiswa dengan jumlah mata kuliah approved rendah memiliki dropout rate sebesar 67,4%. Rendahnya jumlah mata kuliah yang berhasil diselesaikan dapat mengindikasikan hambatan dalam progres studi.
+3. Jumlah Mata Kuliah yang Diambil Rendah
+Mahasiswa dengan jumlah mata kuliah enrolled rendah memiliki dropout rate sebesar 56,6%. Hal ini dapat mengindikasikan keterbatasan partisipasi mahasiswa dalam kegiatan akademik.
+4. Tidak Melakukan Pembayaran UKT
+Mahasiswa yang tidak membayar UKT memiliki dropout rate sebesar 94%, dibandingkan 30,7% pada mahasiswa yang membayar. Hal ini mengindikasikan bahwa kendala finansial berpotensi menjadi salah satu faktor penting terkait dropout.
+5. Berasal dari Jurusan Tertentu
+Biofuel Production Technologies dan Informatics Engineering memiliki dropout rate tertinggi, masing-masing sebesar 88,9% dan 86,8%. Kedua jurusan tersebut perlu mendapatkan perhatian lebih dalam evaluasi dan pendampingan akademik.
+6. Memiliki Kategori Pekerjaan Ayah Tertentu
+Beberapa kategori pekerjaan ayah menunjukkan dropout rate hingga 100%. Namun, karena variabel ini menggunakan kode numerik, diperlukan pemetaan kategori dan pemeriksaan jumlah mahasiswa untuk memperoleh interpretasi yang tepat.
+7. Berasal dari Wilayah dengan Tingkat Pengangguran Tertentu
+Mahasiswa dari wilayah dengan tingkat pengangguran rendah memiliki dropout rate sebesar 44,7%, sedikit lebih tinggi dibandingkan kategori sedang (38,4%) dan tinggi (38,3%). Perbedaan ini relatif kecil sehingga belum menunjukkan hubungan yang kuat dengan kecenderungan dropout.
 
 ## Rekomendasi Action Items
 
 1. **Memprioritaskan pendampingan mahasiswa yang terindikasi berisiko dropout.**  
-   Institusi dapat menggunakan hasil prediksi model sebagai salah satu dasar untuk mengidentifikasi mahasiswa yang perlu mendapatkan perhatian dan pendampingan khusus, terutama mahasiswa dengan indikasi penurunan performa akademik.
+   Institusi dapat memanfaatkan hasil prediksi model sebagai salah satu dasar untuk mengidentifikasi mahasiswa yang berpotensi mengalami dropout. Mahasiswa yang memperoleh prediksi `Dropout` dapat diprioritaskan untuk mendapatkan pendampingan dan evaluasi lebih lanjut.
 
-2. **Melakukan pemantauan performa akademik secara berkala.**  
-   Mengingat aktivitas akademik dan jumlah mata kuliah yang berhasil diselesaikan menjadi aspek penting dalam model, institusi perlu memantau perkembangan akademik mahasiswa, termasuk jumlah mata kuliah yang lulus dan nilai yang diperoleh setiap semester.
+2. **Melakukan pemantauan aktivitas dan performa akademik secara berkala.**  
+   Mengingat jumlah mata kuliah yang diambil, jumlah mata kuliah yang berhasil diselesaikan, dan nilai akademik menjadi bagian dari fitur penting dalam model, institusi perlu memantau perkembangan akademik mahasiswa setiap semester. Langkah ini dapat membantu mendeteksi lebih awal penurunan performa akademik.
 
 3. **Memperhatikan status pembayaran biaya kuliah mahasiswa.**  
-   Karena `Tuition_fees_up_to_date` memiliki kontribusi dalam prediksi model, institusi dapat mengidentifikasi mahasiswa yang mengalami kendala pembayaran dan mempertimbangkan pemberian informasi, konsultasi, atau bantuan finansial sesuai kebutuhan.
+   Status pembayaran biaya kuliah (`Tuition_fees_up_to_date`) menjadi salah satu fitur yang digunakan dalam prediksi. Oleh karena itu, institusi dapat mengidentifikasi mahasiswa yang mengalami kendala pembayaran dan mempertimbangkan pemberian informasi, konsultasi, atau bantuan finansial sesuai kebutuhan.
 
 4. **Melakukan evaluasi dan pembaruan model secara berkala.**  
-   Model perlu dievaluasi menggunakan data mahasiswa terbaru untuk memastikan performanya tetap relevan. Perhatian khusus perlu diberikan pada peningkatan recall kelas Dropout agar semakin banyak mahasiswa yang berpotensi tidak menyelesaikan pendidikan dapat teridentifikasi.
+   Model perlu dievaluasi menggunakan data mahasiswa terbaru untuk memastikan performanya tetap relevan. Perhatian khusus perlu diberikan pada peningkatan recall kelas `Dropout` agar semakin banyak mahasiswa yang berpotensi tidak menyelesaikan pendidikan dapat teridentifikasi.
