@@ -53,19 +53,48 @@ Lingkungan pengembangan yang digunakan dalam proyek ini meliputi:
 - **Google Colab** sebagai lingkungan pengembangan dan analisis data.
 - **Pandas** dan **NumPy** untuk pengolahan dan manipulasi data.
 - **Matplotlib** dan **Seaborn** untuk eksplorasi serta visualisasi data.
-- **Scikit-learn** untuk preprocessing, seleksi fitur, pengembangan model machine learning, dan evaluasi model.
+- **Scikit-learn** untuk preprocessing, seleksi fitur, pengembangan model *machine learning*, dan evaluasi model.
 - **Imbalanced-learn** untuk membantu penanganan ketidakseimbangan kelas data.
-- **Joblib** untuk menyimpan dan memuat model machine learning.
-- **Streamlit** untuk membangun prototype aplikasi prediksi.
+- **Joblib** untuk menyimpan dan memuat model *machine learning*.
+- **Streamlit** untuk membangun prototipe aplikasi prediksi.
 - **Hugging Face Hub** untuk menyimpan dan menyediakan akses terhadap file model yang digunakan oleh aplikasi.
 
-Instalasi library yang digunakan:
+### Versi Python
+
+Proyek ini dikembangkan menggunakan **Python versi 3.13.18**.
+
+### Instalasi Environment
+
+Terdapat dua alternatif untuk menyiapkan lingkungan pengembangan, yaitu menggunakan Anaconda atau Shell/Terminal.
+
+**1. Setup Environment - Anaconda**
+
+Jika menggunakan Anaconda, jalankan perintah berikut pada Anaconda Prompt atau terminal:
+
+```bash
+conda create --name main-ds python=3.13
+conda activate main-ds
+```
+
+**2. Setup Environment - Shell/Terminal**
+
+Jika menggunakan Shell/Terminal, buat virtual environment menggunakan Pipenv dengan menjalankan perintah berikut:
+
+```bash
+pip install pipenv
+pipenv --python 3.13
+pipenv shell
+```
+
+### Instalasi Library
+
+Setelah environment berhasil dibuat dan diaktifkan, instal seluruh library yang dibutuhkan dengan perintah berikut:
 
 ```bash
 pip install pandas numpy matplotlib seaborn scikit-learn imbalanced-learn joblib streamlit huggingface_hub
 ```
 
-Untuk menginstal seluruh dependencies melalui file requirements.txt, jalankan perintah berikut pada terminal:
+Apabila dependencies sudah tersedia dalam file `requirements.txt`, instal seluruh library dengan menjalankan:
 
 ```bash
 pip install -r requirements.txt
