@@ -11,10 +11,12 @@ st.set_page_config(
 
 st.title("Prediksi Status Mahasiswa Jaya Jaya Institut")
 
-# Mengambil lokasi folder app.py
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-# Mengambil lokasi best_model.pkl
+# =========================================================
+# MEMUAT MODEL
+# =========================================================
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 MODEL_PATH = os.path.join(BASE_DIR, "best_model.pkl")
 
 
@@ -35,6 +37,10 @@ except Exception as exc:
     st.stop()
 
 
+# =========================================================
+# DAFTAR 10 FITUR MODEL
+# =========================================================
+
 FEATURES = [
     "Curricular_units_2nd_sem_approved",
     "Curricular_units_1st_sem_approved",
@@ -44,31 +50,14 @@ FEATURES = [
     "Course",
     "Curricular_units_1st_sem_enrolled",
     "Unemployment_rate",
-    "Application_mode",
+    "Curricular_units_1st_sem_grade",
     "Fathers_occupation"
 ]
 
-application_mode_labels = {
-    "1st phase - general contingent": "Tahap 1 - jalur umum",
-    "2nd phase - general contingent": "Tahap 2 - jalur umum",
-    "3rd phase - general contingent": "Tahap 3 - jalur umum",
-    "Change of course": "Pindah program studi",
-    "Change of institution/course": "Pindah institusi/program studi",
-    "Change of institution/course (International)": "Pindah institusi/program studi (internasional)",
-    "Different Plan": "Rencana studi berbeda",
-    "Holders of other higher courses": "Pemegang kualifikasi pendidikan tinggi lainnya",
-    "International student (bachelor)": "Mahasiswa internasional (sarjana)",
-    "Ordinance No. 612/93": "Ketentuan khusus No. 612/93",
-    "Ordinance No. 854-B/99": "Ketentuan khusus No. 854-B/99",
-    "Other Institution": "Institusi lain",
-    "Over 23 years old": "Usia di atas 23 tahun",
-    "Short cycle diploma holders": "Pemegang diploma program singkat",
-    "Special contingent (Azores Island)": "Jalur khusus (Azores)",
-    "Special contingent (Madeira Island)": "Jalur khusus (Madeira)",
-    "Technological specialization diploma holders": "Pemegang diploma spesialisasi teknologi",
-    "Transfer": "Jalur transfer"
-}
 
+# =========================================================
+# LABEL PEKERJAAN AYAH
+# =========================================================
 
 occupation_labels = {
     0: "Pelajar / tidak bekerja",
@@ -105,13 +94,11 @@ occupation_labels = {
 }
 
 
-def category_label(column, value):
+# =========================================================
+# FUNGSI LABEL KATEGORI
+# =========================================================
 
-    if column == "Application_mode":
-        return application_mode_labels.get(
-            str(value),
-            str(value)
-        )
+def category_label(column, value):
 
     if column == "Fathers_occupation":
         return occupation_labels.get(
@@ -128,6 +115,10 @@ def category_label(column, value):
 
     return str(value)
 
+
+# =========================================================
+# MENGAMBIL INFORMASI PREPROCESSING MODEL
+# =========================================================
 
 try:
     preprocessor = model.named_steps["preprocessor"]
@@ -148,7 +139,6 @@ try:
         )
     }
 
-    # Mengambil fitur numerik dari preprocessing model
     numeric_columns = list(
         preprocessor.transformers_[0][2]
     )
@@ -171,22 +161,35 @@ except Exception as exc:
     st.stop()
 
 
-# Memastikan fitur model sesuai dengan 10 fitur aplikasi
-model_features = list(model.feature_names_in_)
+# =========================================================
+# MEMASTIKAN FITUR MODEL SESUAI
+# =========================================================
 
 model_features = list(model.feature_names_in_)
 
-if set(model_features) != set(FEATURES):
-    st.error("Fitur model tidak sesuai dengan fitur aplikasi.")
+if (
+    len(FEATURES) != 10
+    or len(set(FEATURES)) != 10
+    or set(model_features) != set(FEATURES)
+):
+    st.error("Fitur model dan aplikasi tidak sesuai.")
 
-    st.write("Fitur yang tidak ada di aplikasi:",
-             list(set(model_features) - set(FEATURES)))
+    st.write(
+        "Fitur yang tidak ada di aplikasi:",
+        list(set(model_features) - set(FEATURES))
+    )
 
-    st.write("Fitur tambahan di aplikasi:",
-             list(set(FEATURES) - set(model_features)))
+    st.write(
+        "Fitur tambahan di aplikasi:",
+        list(set(FEATURES) - set(model_features))
+    )
 
     st.stop()
 
+
+# =========================================================
+# INFORMASI APLIKASI
+# =========================================================
 
 st.info(
     "Isi data sesuai kondisi mahasiswa. "
@@ -194,7 +197,15 @@ st.info(
 )
 
 
+# =========================================================
+# FORM INPUT PREDIKSI
+# =========================================================
+
 with st.form("prediction_form"):
+
+    # -----------------------------------------------------
+    # 1. AKTIVITAS AKADEMIK
+    # -----------------------------------------------------
 
     st.subheader("1. Aktivitas akademik")
 
@@ -210,6 +221,9 @@ with st.form("prediction_form"):
 
         "Curricular_units_2nd_sem_approved":
             "Jumlah mata kuliah lulus - semester 2",
+
+        "Curricular_units_1st_sem_grade":
+            "Nilai rata-rata - semester 1",
 
         "Curricular_units_2nd_sem_grade":
             "Nilai rata-rata - semester 2",
@@ -229,9 +243,7 @@ with st.form("prediction_form"):
             col_name.replace("_", " ")
         )
 
-        default = float(
-            numeric_defaults[col_name]
-        )
+        default = float(numeric_defaults[col_name])
 
         with cols[i % 2]:
 
@@ -272,88 +284,62 @@ with st.form("prediction_form"):
                 )
 
 
-    st.subheader("2. Informasi pendaftaran dan program studi")
+    # -----------------------------------------------------
+    # 2. INFORMASI PROGRAM STUDI
+    # -----------------------------------------------------
+
+    st.subheader("2. Informasi program studi")
 
     cat_values = {}
 
-    cols = st.columns(2)
+    col_name = "Course"
+    options = category_lookup[col_name]
 
-    for i, col_name in enumerate([
-        "Application_mode",
-        "Course"
-    ]):
+    cat_values[col_name] = st.selectbox(
+        "Program studi",
+        options=options,
+        format_func=lambda x: category_label(col_name, x),
+        key=col_name
+    )
 
-        options = category_lookup[col_name]
 
-        with cols[i % 2]:
-
-            cat_values[col_name] = st.selectbox(
-                "Metode pendaftaran"
-                if col_name == "Application_mode"
-                else "Program studi",
-
-                options=options,
-
-                format_func=lambda x, c=col_name:
-                    category_label(c, x),
-
-                key=col_name
-            )
-
-    
+    # -----------------------------------------------------
+    # 3. INFORMASI KELUARGA
+    # -----------------------------------------------------
 
     st.subheader("3. Informasi keluarga")
 
-    family_columns = [
-        "Fathers_occupation"
-    ]
+    col_name = "Fathers_occupation"
+    options = category_lookup[col_name]
 
-    family_labels = {
-        "Fathers_occupation": "Pekerjaan ayah"
-    }
+    cat_values[col_name] = st.selectbox(
+        "Pekerjaan ayah",
+        options=options,
+        format_func=lambda x: category_label(col_name, x),
+        key=col_name
+    )
 
-    cols = st.columns(2)
 
-    for i, col_name in enumerate(family_columns):
-
-        options = category_lookup[col_name]
-
-        with cols[i % 2]:
-
-            cat_values[col_name] = st.selectbox(
-                family_labels[col_name],
-
-                options=options,
-
-                format_func=lambda x, c=col_name:
-                    category_label(c, x),
-
-                key=col_name
-            )
-
+    # -----------------------------------------------------
+    # 4. INFORMASI PEMBAYARAN
+    # -----------------------------------------------------
 
     st.subheader("4. Informasi pembayaran")
 
-    for col_name, label in [
-        (
-            "Tuition_fees_up_to_date",
-            "Status pembayaran biaya kuliah"
-        )
-    ]:
+    col_name = "Tuition_fees_up_to_date"
+    options = category_lookup[col_name]
 
-        options = category_lookup[col_name]
+    cat_values[col_name] = st.selectbox(
+        "Status pembayaran biaya kuliah",
+        options=options,
+        format_func=lambda x: category_label(col_name, x),
+        key=col_name
+    )
 
-        cat_values[col_name] = st.selectbox(
-            label,
 
-            options=options,
-
-            format_func=lambda x, c=col_name:
-                category_label(c, x),
-
-            key=col_name
-        )
-
+    # -----------------------------------------------------
+    # TOMBOL PREDIKSI
+    # -----------------------------------------------------
 
     submitted = st.form_submit_button(
         "Prediksi Status Mahasiswa",
@@ -361,7 +347,9 @@ with st.form("prediction_form"):
     )
 
 
-# Prediksi
+# =========================================================
+# PROSES PREDIKSI
+# =========================================================
 
 if submitted:
 
@@ -370,7 +358,6 @@ if submitted:
         **cat_values
     }
 
-    # Menyusun input sesuai urutan fitur saat training
     input_df = pd.DataFrame(
         [[input_data[col] for col in model_features]],
         columns=model_features
@@ -401,7 +388,10 @@ if submitted:
             )
 
 
-        # Menampilkan probabilitas prediksi
+        # -------------------------------------------------
+        # PROBABILITAS PREDIKSI
+        # -------------------------------------------------
+
         if hasattr(model, "predict_proba"):
 
             probabilities = model.predict_proba(input_df)[0]
@@ -438,5 +428,5 @@ if submitted:
 
 
 st.caption(
-    "Catatan: Hasil prediksi merupakan estimasi model machine learning"
+    "Catatan: Hasil prediksi merupakan estimasi model machine learning."
 )
