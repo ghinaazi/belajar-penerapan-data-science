@@ -12,10 +12,6 @@ st.set_page_config(
 st.title("Prediksi Status Mahasiswa Jaya Jaya Institut")
 
 
-# =========================================================
-# MEMUAT MODEL
-# =========================================================
-
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 MODEL_PATH = os.path.join(BASE_DIR, "best_model.pkl")
 
@@ -37,9 +33,6 @@ except Exception as exc:
     st.stop()
 
 
-# =========================================================
-# DAFTAR 10 FITUR MODEL
-# =========================================================
 
 FEATURES = [
     "Curricular_units_2nd_sem_approved",
@@ -55,9 +48,6 @@ FEATURES = [
 ]
 
 
-# =========================================================
-# LABEL PEKERJAAN AYAH
-# =========================================================
 
 occupation_labels = {
     0: "Pelajar / tidak bekerja",
@@ -94,10 +84,6 @@ occupation_labels = {
 }
 
 
-# =========================================================
-# FUNGSI LABEL KATEGORI
-# =========================================================
-
 def category_label(column, value):
 
     if column == "Fathers_occupation":
@@ -115,10 +101,6 @@ def category_label(column, value):
 
     return str(value)
 
-
-# =========================================================
-# MENGAMBIL INFORMASI PREPROCESSING MODEL
-# =========================================================
 
 try:
     preprocessor = model.named_steps["preprocessor"]
@@ -161,10 +143,6 @@ except Exception as exc:
     st.stop()
 
 
-# =========================================================
-# MEMASTIKAN FITUR MODEL SESUAI
-# =========================================================
-
 model_features = list(model.feature_names_in_)
 
 if (
@@ -187,9 +165,6 @@ if (
     st.stop()
 
 
-# =========================================================
-# INFORMASI APLIKASI
-# =========================================================
 
 st.info(
     "Isi data sesuai kondisi mahasiswa. "
@@ -197,15 +172,10 @@ st.info(
 )
 
 
-# =========================================================
-# FORM INPUT PREDIKSI
-# =========================================================
 
 with st.form("prediction_form"):
 
-    # -----------------------------------------------------
-    # 1. AKTIVITAS AKADEMIK
-    # -----------------------------------------------------
+  
 
     st.subheader("1. Aktivitas akademik")
 
@@ -284,9 +254,6 @@ with st.form("prediction_form"):
                 )
 
 
-    # -----------------------------------------------------
-    # 2. INFORMASI PROGRAM STUDI
-    # -----------------------------------------------------
 
     st.subheader("2. Informasi program studi")
 
@@ -303,9 +270,7 @@ with st.form("prediction_form"):
     )
 
 
-    # -----------------------------------------------------
-    # 3. INFORMASI KELUARGA
-    # -----------------------------------------------------
+
 
     st.subheader("3. Informasi keluarga")
 
@@ -320,9 +285,6 @@ with st.form("prediction_form"):
     )
 
 
-    # -----------------------------------------------------
-    # 4. INFORMASI PEMBAYARAN
-    # -----------------------------------------------------
 
     st.subheader("4. Informasi pembayaran")
 
@@ -337,19 +299,13 @@ with st.form("prediction_form"):
     )
 
 
-    # -----------------------------------------------------
-    # TOMBOL PREDIKSI
-    # -----------------------------------------------------
-
     submitted = st.form_submit_button(
         "Prediksi Status Mahasiswa",
         use_container_width=True
     )
 
 
-# =========================================================
-# PROSES PREDIKSI
-# =========================================================
+# Prediksi
 
 if submitted:
 
@@ -386,11 +342,6 @@ if submitted:
             st.success(
                 f"Prediksi status mahasiswa: **{prediction}**"
             )
-
-
-        # -------------------------------------------------
-        # PROBABILITAS PREDIKSI
-        # -------------------------------------------------
 
         if hasattr(model, "predict_proba"):
 
