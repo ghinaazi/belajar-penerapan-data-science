@@ -58,7 +58,6 @@ Lingkungan pengembangan yang digunakan dalam proyek ini meliputi:
 - **Imbalanced-learn** untuk membantu penanganan ketidakseimbangan kelas data.
 - **Joblib** untuk menyimpan dan memuat model *machine learning*.
 - **Streamlit** untuk membangun prototipe aplikasi prediksi.
-- **Hugging Face Hub** untuk menyimpan dan menyediakan akses terhadap file model yang digunakan oleh aplikasi.
 
 ### Versi Python
 
