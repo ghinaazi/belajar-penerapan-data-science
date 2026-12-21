@@ -1,8 +1,8 @@
+
 import streamlit as st
 import pandas as pd
 import joblib
 import os
-from huggingface_hub import hf_hub_download
 
 st.set_page_config(
     page_title="Prediksi Status Mahasiswa Jaya Jaya Institut",
@@ -11,24 +11,47 @@ st.set_page_config(
 
 st.title("Prediksi Status Mahasiswa Jaya Jaya Institut")
 
+MODEL_PATH = "best_model.pkl"
 
 @st.cache_resource
-def load_model():
-    model_path = hf_hub_download(
-        repo_id="ghinaazi/model-prediksi-mahasiswa",
-        filename="best_model.pkl"
-    )
+def load_model(model_path):
+    if not os.path.exists(model_path):
+        raise FileNotFoundError(
+            f"File '{model_path}' tidak ditemukan. Letakkan best_model.pkl "
+            "di folder yang sama dengan app.py."
+        )
     return joblib.load(model_path)
 
 
 try:
-    model = load_model()
-except Exception as e:
-    st.error(f"Gagal memuat model: {e}")
+    model = load_model(MODEL_PATH)
+except Exception as exc:
+    st.error(f"Gagal memuat model: {exc}")
     st.stop()
 
-# Label kategori untuk tampilan pengguna.
-# Nilai yang dikirim ke model tetap menggunakan nilai asli saat training.
+
+# =========================================================
+# DAFTAR FITUR
+# =========================================================
+
+FEATURES = [
+    "Curricular_units_2nd_sem_approved",
+    "Curricular_units_1st_sem_approved",
+    "Curricular_units_2nd_sem_enrolled",
+    "Tuition_fees_up_to_date",
+    "Curricular_units_2nd_sem_grade",
+    "Curricular_units_1st_sem_enrolled",
+    "Course",
+    "Fathers_occupation",
+    "Application_mode",
+    "Unemployment_rate",
+]
+
+
+# =========================================================
+# LABEL KATEGORI UNTUK TAMPILAN
+# =========================================================
+
 application_mode_labels = {
     "1st phase - general contingent": "Tahap 1 - jalur umum",
     "2nd phase - general contingent": "Tahap 2 - jalur umum",
@@ -50,40 +73,6 @@ application_mode_labels = {
     "Transfer": "Jalur transfer"
 }
 
-qualification_labels = {
-    1: "Pendidikan menengah (kelas 12 atau setara)",
-    2: "Pendidikan tinggi - gelar sarjana",
-    3: "Pendidikan tinggi - gelar tingkat lanjut",
-    4: "Pendidikan tinggi - magister",
-    5: "Pendidikan tinggi - doktor",
-    6: "Pernah menempuh pendidikan tinggi",
-    9: "Kelas 12 belum selesai",
-    10: "Kelas 11 belum selesai",
-    11: "Kelas 7 (sistem lama)",
-    12: "Pendidikan lain - kelas 11",
-    14: "Kelas 10",
-    18: "Kursus perdagangan umum",
-    19: "Pendidikan dasar siklus 3",
-    20: "Pendidikan/kualifikasi lainnya",
-    22: "Kursus teknis-profesional",
-    25: "Pendidikan/kualifikasi lainnya",
-    26: "Kelas 7",
-    27: "Siklus 2 pendidikan menengah umum",
-    29: "Kelas 9 belum selesai",
-    30: "Kelas 8",
-    31: "Pendidikan/kualifikasi lainnya",
-    34: "Tidak diketahui",
-    35: "Tidak dapat membaca atau menulis",
-    36: "Dapat membaca tanpa menyelesaikan kelas 4",
-    37: "Pendidikan dasar siklus 1",
-    38: "Pendidikan dasar siklus 2",
-    39: "Kursus spesialisasi teknologi",
-    40: "Pendidikan tinggi - sarjana (siklus 1)",
-    41: "Kursus pendidikan tinggi spesialis",
-    42: "Kursus teknis-profesional tingkat tinggi",
-    43: "Pendidikan tinggi - magister (siklus 2)",
-    44: "Pendidikan tinggi - doktor (siklus 3)"
-}
 
 occupation_labels = {
     0: "Pelajar / tidak bekerja",
@@ -119,63 +108,146 @@ occupation_labels = {
     194: "Asisten persiapan makanan"
 }
 
-# Ambil kategori persis dari OneHotEncoder yang tersimpan di pipeline.
-preprocessor = model.named_steps["preprocessor"]
-nominal_transformer = preprocessor.named_transformers_["nom"]
-nominal_columns = list(
-    preprocessor.transformers_[2][2]
-)
-category_lookup = {
-    col: list(categories)
-    for col, categories in zip(
-        nominal_columns,
-        nominal_transformer.categories_
-    )
-}
-
-# Nilai awal numerik mengikuti rata-rata scaler saat training.
-numeric_columns = list(preprocessor.transformers_[0][2])
-numeric_scaler = preprocessor.named_transformers_["num"]
-numeric_defaults = dict(zip(numeric_columns, numeric_scaler.mean_))
 
 def category_label(column, value):
+
     if column == "Application_mode":
-        return application_mode_labels.get(str(value), str(value))
-    if column in ["Mothers_qualification", "Fathers_qualification"]:
-        return qualification_labels.get(int(value), "Kategori pendidikan lainnya")
-    if column == "Mothers_occupation":
-        return occupation_labels.get(int(value), "Kategori pekerjaan lainnya")
+        return application_mode_labels.get(
+            str(value),
+            str(value)
+        )
+
+    if column == "Fathers_occupation":
+        return occupation_labels.get(
+            int(value),
+            "Kategori pekerjaan lainnya"
+        )
+
     if column == "Tuition_fees_up_to_date":
-        return "Sudah membayar / tepat waktu" if value == "Yes" else "Belum membayar / tidak tepat waktu"
-    if column == "Scholarship_holder":
-        return "Penerima beasiswa" if value == "Yes" else "Bukan penerima beasiswa"
+        return (
+            "Sudah membayar / tepat waktu"
+            if value == "Yes"
+            else "Belum membayar / tidak tepat waktu"
+        )
+
     return str(value)
 
+
+# =========================================================
+# MENGAMBIL KATEGORI DARI ONE HOT ENCODER
+# =========================================================
+
+try:
+    preprocessor = model.named_steps["preprocessor"]
+
+    nominal_transformer = (
+        preprocessor.named_transformers_["nom"]
+    )
+
+    nominal_columns = list(
+        preprocessor.transformers_[2][2]
+    )
+
+    category_lookup = {
+        col: list(categories)
+        for col, categories in zip(
+            nominal_columns,
+            nominal_transformer.categories_
+        )
+    }
+
+    # Mengambil fitur numerik dari preprocessing model
+    numeric_columns = list(
+        preprocessor.transformers_[0][2]
+    )
+
+    numeric_scaler = (
+        preprocessor.named_transformers_["num"]
+    )
+
+    numeric_defaults = dict(
+        zip(
+            numeric_columns,
+            numeric_scaler.mean_
+        )
+    )
+
+except Exception as exc:
+    st.error(
+        f"Gagal membaca preprocessing model: {exc}"
+    )
+    st.stop()
+
+
+# Memastikan fitur model sesuai dengan 10 fitur aplikasi
+model_features = list(model.feature_names_in_)
+
+if model_features != FEATURES:
+    st.error(
+        "Urutan atau daftar fitur model tidak sesuai dengan "
+        "10 fitur yang digunakan aplikasi. Pastikan model "
+        "dilatih menggunakan fitur yang sama dan urutannya sesuai."
+    )
+    st.stop()
+
+
+# =========================================================
+# INFORMASI APLIKASI
+# =========================================================
+
 st.info(
-    "Isi data sesuai kondisi mahasiswa. Pilihan kategori ditampilkan dengan label."
+    "Isi data sesuai kondisi mahasiswa. "
+    "Pilihan kategori ditampilkan dengan label."
 )
 
+
+# =========================================================
+# FORM INPUT PREDIKSI
+# =========================================================
+
 with st.form("prediction_form"):
+
     st.subheader("1. Aktivitas akademik")
 
     numeric_labels = {
-        "Curricular_units_1st_sem_enrolled": "Jumlah mata kuliah diambil - semester 1",
-        "Curricular_units_1st_sem_evaluations": "Jumlah evaluasi - semester 1",
-        "Curricular_units_1st_sem_approved": "Jumlah mata kuliah lulus - semester 1",
-        "Curricular_units_2nd_sem_credited": "Jumlah SKS/mata kuliah dikreditkan - semester 2",
-        "Curricular_units_2nd_sem_enrolled": "Jumlah mata kuliah diambil - semester 2",
-        "Curricular_units_2nd_sem_evaluations": "Jumlah evaluasi - semester 2",
-        "Curricular_units_2nd_sem_approved": "Jumlah mata kuliah lulus - semester 2",
-        "Curricular_units_2nd_sem_grade": "Nilai rata-rata - semester 2"
+        "Curricular_units_1st_sem_enrolled":
+            "Jumlah mata kuliah diambil - semester 1",
+
+        "Curricular_units_1st_sem_approved":
+            "Jumlah mata kuliah lulus - semester 1",
+
+        "Curricular_units_2nd_sem_enrolled":
+            "Jumlah mata kuliah diambil - semester 2",
+
+        "Curricular_units_2nd_sem_approved":
+            "Jumlah mata kuliah lulus - semester 2",
+
+        "Curricular_units_2nd_sem_grade":
+            "Nilai rata-rata - semester 2",
+
+        "Unemployment_rate":
+            "Tingkat pengangguran (%)"
     }
 
     numeric_values = {}
+
     cols = st.columns(2)
+
     for i, col_name in enumerate(numeric_columns):
-        label = numeric_labels.get(col_name, col_name.replace("_", " "))
-        default = float(numeric_defaults[col_name])
+
+        label = numeric_labels.get(
+            col_name,
+            col_name.replace("_", " ")
+        )
+
+        default = float(
+            numeric_defaults[col_name]
+        )
+
         with cols[i % 2]:
+
             if col_name.endswith("_grade"):
+
                 numeric_values[col_name] = st.number_input(
                     label,
                     min_value=0.0,
@@ -184,114 +256,210 @@ with st.form("prediction_form"):
                     step=0.1,
                     key=col_name
                 )
+
+            elif col_name == "Unemployment_rate":
+
+                numeric_values[col_name] = st.number_input(
+                    label,
+                    min_value=0.0,
+                    max_value=100.0,
+                    value=float(round(default, 2)),
+                    step=0.1,
+                    key=col_name
+                )
+
             else:
+
                 numeric_values[col_name] = st.number_input(
                     label,
                     min_value=0,
                     max_value=50,
-                    value=max(0, min(50, int(round(default)))),
+                    value=max(
+                        0,
+                        min(50, int(round(default)))
+                    ),
                     step=1,
                     key=col_name
                 )
 
+
+    # =====================================================
+    # INFORMASI PENDAFTARAN DAN PROGRAM STUDI
+    # =====================================================
+
     st.subheader("2. Informasi pendaftaran dan program studi")
+
     cat_values = {}
+
     cols = st.columns(2)
 
     for i, col_name in enumerate([
         "Application_mode",
         "Course"
     ]):
+
         options = category_lookup[col_name]
+
         with cols[i % 2]:
+
             cat_values[col_name] = st.selectbox(
-                "Metode pendaftaran" if col_name == "Application_mode" else "Program studi",
+                "Metode pendaftaran"
+                if col_name == "Application_mode"
+                else "Program studi",
+
                 options=options,
-                format_func=lambda x, c=col_name: category_label(c, x),
+
+                format_func=lambda x, c=col_name:
+                    category_label(c, x),
+
                 key=col_name
             )
+
+
+    # =====================================================
+    # INFORMASI KELUARGA
+    # =====================================================
 
     st.subheader("3. Informasi keluarga")
+
     family_columns = [
-        "Mothers_qualification",
-        "Fathers_qualification",
-        "Mothers_occupation"
+        "Fathers_occupation"
     ]
-    cols = st.columns(2)
 
     family_labels = {
-        "Mothers_qualification": "Pendidikan ibu",
-        "Fathers_qualification": "Pendidikan ayah",
-        "Mothers_occupation": "Pekerjaan ibu"
+        "Fathers_occupation": "Pekerjaan ayah"
     }
 
+    cols = st.columns(2)
+
     for i, col_name in enumerate(family_columns):
+
         options = category_lookup[col_name]
+
         with cols[i % 2]:
+
             cat_values[col_name] = st.selectbox(
                 family_labels[col_name],
+
                 options=options,
-                format_func=lambda x, c=col_name: category_label(c, x),
+
+                format_func=lambda x, c=col_name:
+                    category_label(c, x),
+
                 key=col_name
             )
 
-    st.subheader("4. Informasi pembayaran dan beasiswa")
+
+    # =====================================================
+    # INFORMASI PEMBAYARAN
+    # =====================================================
+
+    st.subheader("4. Informasi pembayaran")
+
     for col_name, label in [
-        ("Tuition_fees_up_to_date", "Status pembayaran biaya kuliah"),
-        ("Scholarship_holder", "Status beasiswa")
+        (
+            "Tuition_fees_up_to_date",
+            "Status pembayaran biaya kuliah"
+        )
     ]:
+
         options = category_lookup[col_name]
+
         cat_values[col_name] = st.selectbox(
             label,
+
             options=options,
-            format_func=lambda x, c=col_name: category_label(c, x),
+
+            format_func=lambda x, c=col_name:
+                category_label(c, x),
+
             key=col_name
         )
+
 
     submitted = st.form_submit_button(
         "Prediksi Status Mahasiswa",
         use_container_width=True
     )
 
+
+# =========================================================
+# PROSES PREDIKSI
+# =========================================================
+
 if submitted:
-    input_data = {**numeric_values, **cat_values}
-    # Susun kolom sesuai urutan fitur saat model dilatih.
+
+    input_data = {
+        **numeric_values,
+        **cat_values
+    }
+
+    # Menyusun input sesuai urutan fitur saat training
     input_df = pd.DataFrame(
-        [[input_data[col] for col in model.feature_names_in_]],
-        columns=model.feature_names_in_
+        [[input_data[col] for col in model_features]],
+        columns=model_features
     )
 
-    prediction = model.predict(input_df)[0]
+    try:
 
-    st.subheader("Hasil Prediksi")
-    if prediction == "Dropout":
-        st.error(f"Prediksi status mahasiswa: **{prediction}**")
-    elif prediction == "Enrolled":
-        st.warning(f"Prediksi status mahasiswa: **{prediction}**")
-    else:
-        st.success(f"Prediksi status mahasiswa: **{prediction}**")
+        prediction = model.predict(input_df)[0]
 
-    # Random Forest mendukung probabilitas prediksi.
-    if hasattr(model, "predict_proba"):
-        probabilities = model.predict_proba(input_df)[0]
-        probability_df = pd.DataFrame({
-            "Status": model.classes_,
-            "Probabilitas": probabilities
-        }).sort_values("Probabilitas", ascending=False)
+        st.subheader("Hasil Prediksi")
 
-        st.write("Probabilitas prediksi:")
-        st.bar_chart(
-            probability_df.set_index("Status")["Probabilitas"]
+        if prediction == "Dropout":
+
+            st.error(
+                f"Prediksi status mahasiswa: **{prediction}**"
+            )
+
+        elif prediction == "Enrolled":
+
+            st.warning(
+                f"Prediksi status mahasiswa: **{prediction}**"
+            )
+
+        else:
+
+            st.success(
+                f"Prediksi status mahasiswa: **{prediction}**"
+            )
+
+
+        # Menampilkan probabilitas prediksi
+        if hasattr(model, "predict_proba"):
+
+            probabilities = model.predict_proba(input_df)[0]
+
+            probability_df = pd.DataFrame({
+                "Status": model.classes_,
+                "Probabilitas": probabilities
+            }).sort_values(
+                "Probabilitas",
+                ascending=False
+            )
+
+            st.write("Probabilitas prediksi:")
+
+            st.bar_chart(
+                probability_df.set_index("Status")["Probabilitas"]
+            )
+
+            st.dataframe(
+                probability_df.assign(
+                    Probabilitas=probability_df["Probabilitas"].map(
+                        lambda x: f"{x:.1%}"
+                    )
+                ),
+                hide_index=True,
+                use_container_width=True
+            )
+
+    except Exception as exc:
+
+        st.error(
+            f"Terjadi kesalahan saat melakukan prediksi: {exc}"
         )
-        st.dataframe(
-            probability_df.assign(
-                Probabilitas=probability_df["Probabilitas"].map(
-                    lambda x: f"{x:.1%}"
-                )
-            ),
-            hide_index=True,
-            use_container_width=True
-        )
+
 
 st.caption(
     "Catatan: Hasil prediksi merupakan estimasi model machine learning"
