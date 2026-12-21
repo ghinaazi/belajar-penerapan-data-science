@@ -188,10 +188,6 @@ if set(model_features) != set(FEATURES):
     st.stop()
 
 
-# =========================================================
-# INFORMASI APLIKASI
-# =========================================================
-
 st.info(
     "Isi data sesuai kondisi mahasiswa. "
     "Pilihan kategori ditampilkan dengan label."
@@ -217,9 +213,6 @@ with st.form("prediction_form"):
 
         "Curricular_units_2nd_sem_grade":
             "Nilai rata-rata - semester 2",
-
-        "Curricular_units_1st_sem_grade":
-            "Nilai rata-rata - semester 1",
 
         "Unemployment_rate":
             "Tingkat pengangguran (%)"
