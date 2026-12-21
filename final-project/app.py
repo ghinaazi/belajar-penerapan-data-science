@@ -11,20 +11,25 @@ st.set_page_config(
 
 st.title("Prediksi Status Mahasiswa Jaya Jaya Institut")
 
-MODEL_PATH = "best_model.pkl"
+# Mengambil lokasi folder app.py
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+# Mengambil lokasi best_model.pkl
+MODEL_PATH = os.path.join(BASE_DIR, "best_model.pkl")
+
 
 @st.cache_resource
-def load_model(model_path):
-    if not os.path.exists(model_path):
+def load_model():
+    if not os.path.isfile(MODEL_PATH):
         raise FileNotFoundError(
-            f"File '{model_path}' tidak ditemukan. Letakkan best_model.pkl "
-            "di folder yang sama dengan app.py."
+            f"File best_model.pkl tidak ditemukan di: {MODEL_PATH}"
         )
-    return joblib.load(model_path)
+
+    return joblib.load(MODEL_PATH)
 
 
 try:
-    model = load_model(MODEL_PATH)
+    model = load_model()
 except Exception as exc:
     st.error(f"Gagal memuat model: {exc}")
     st.stop()
