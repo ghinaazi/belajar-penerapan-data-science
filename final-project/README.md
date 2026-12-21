@@ -162,11 +162,6 @@ pip install -r requirements.txt
 streamlit run final-project/app.py
 ```
 
-Model `best_model.pkl` disimpan pada Hugging Face Hub dan akan diunduh secara otomatis ketika aplikasi dijalankan. Dengan demikian, file model tidak perlu disimpan langsung di repository GitHub.
-
-Repository model:  
-https://huggingface.co/ghinaazi/model-prediksi-mahasiswa
-
 ## Conclusion
 
 Proyek ini dilakukan untuk membantu Jaya Jaya Institut mengatasi permasalahan tingginya jumlah mahasiswa yang mengalami dropout melalui pemanfaatan data dan teknologi *machine learning*. Pada tahap seleksi fitur, digunakan 10 fitur terpilih yang merepresentasikan berbagai karakteristik mahasiswa. Fitur tersebut mencakup aktivitas akademik, seperti jumlah mata kuliah yang diambil dan berhasil diselesaikan pada semester pertama maupun kedua; performa akademik berupa nilai rata-rata pada kedua semester; status pembayaran biaya kuliah (`Tuition_fees_up_to_date`); program studi (`Course`); pekerjaan ayah (`Fathers_occupation`); serta kondisi ekonomi berupa tingkat pengangguran (`Unemployment_rate`).
