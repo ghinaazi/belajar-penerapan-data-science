@@ -103,8 +103,7 @@ Pengguna dapat memasukkan informasi yang dibutuhkan, kemudian sistem akan mempro
 4. Melihat hasil prediksi status mahasiswa yang ditampilkan oleh sistem.
 
 **Link untuk mengakses prototype:**
-
-[Isi link prototype Streamlit di sini]
+https://jayajayainstitut-prediksi.streamlit.app/
 
 ### Cara Menjalankan Prototype Secara Lokal
 
@@ -141,9 +140,7 @@ https://huggingface.co/ghinaazi/model-prediksi-mahasiswa
 
 ## Conclusion
 
-Proyek ini dilakukan untuk membantu Jaya Jaya Institut mengatasi permasalahan tingginya jumlah mahasiswa yang mengalami dropout melalui pemanfaatan data dan teknologi machine learning.
-
-Melalui tahapan data understanding, data preprocessing, exploratory data analysis (EDA), visualisasi data, seleksi fitur, hingga pengembangan model klasifikasi, proyek ini menghasilkan informasi mengenai karakteristik mahasiswa dan pola yang berkaitan dengan status akademik mereka.
+Proyek ini dilakukan untuk membantu Jaya Jaya Institut mengatasi permasalahan tingginya jumlah mahasiswa yang mengalami dropout melalui pemanfaatan data dan teknologi machine learning. Melalui tahapan data understanding, data preprocessing, exploratory data analysis (EDA), visualisasi data, seleksi fitur, hingga pengembangan model klasifikasi, proyek ini menghasilkan informasi mengenai karakteristik mahasiswa dan pola yang berkaitan dengan status akademik mereka.
 
 Pada tahap seleksi fitur, digunakan 15 fitur terpilih yang merepresentasikan berbagai karakteristik mahasiswa. Fitur tersebut mencakup aktivitas dan performa akademik pada semester pertama maupun kedua, seperti jumlah mata kuliah yang berhasil diselesaikan dan nilai akademik; informasi penerimaan dan program studi; latar belakang pendidikan orang tua; pekerjaan ibu; status pembayaran biaya kuliah (`Tuition_fees_up_to_date`); serta status beasiswa.
 
@@ -159,15 +156,9 @@ Hasil evaluasi model berdasarkan classification report adalah sebagai berikut:
 | **Macro Average** | **0.72** | **0.69** | **0.70** |
 | **Weighted Average** | **0.76** | **0.78** | **0.76** |
 
-Secara keseluruhan, model memperoleh nilai **accuracy sebesar 0.78**, dengan macro average F1-score sebesar 0.70 dan weighted average F1-score sebesar 0.76.
-
-Berdasarkan hasil tersebut, model memiliki performa terbaik dalam mengenali mahasiswa dengan status Graduate, dengan recall sebesar 93% dan F1-score sebesar 0.87. Pada kelas Dropout, model memperoleh recall sebesar 76% dan F1-score sebesar 0.79. Sementara itu, kelas Enrolled masih menjadi tantangan karena hanya memperoleh recall sebesar 37% dan F1-score sebesar 0.43. Hal ini menunjukkan bahwa model masih perlu ditingkatkan dalam membedakan mahasiswa berstatus Enrolled dari dua kelas lainnya.
+Secara keseluruhan, model memperoleh nilai **accuracy sebesar 0.78**, dengan macro average F1-score sebesar 0.70 dan weighted average F1-score sebesar 0.76. Berdasarkan hasil tersebut, model memiliki performa terbaik dalam mengenali mahasiswa dengan status Graduate, dengan recall sebesar 93% dan F1-score sebesar 0.87. Pada kelas Dropout, model memperoleh recall sebesar 76% dan F1-score sebesar 0.79. Sementara itu, kelas Enrolled masih menjadi tantangan karena hanya memperoleh recall sebesar 37% dan F1-score sebesar 0.43. Hal ini menunjukkan bahwa model masih perlu ditingkatkan dalam membedakan mahasiswa berstatus Enrolled dari dua kelas lainnya.
 
 Selain itu, hasil analisis fitur menunjukkan bahwa jumlah mata kuliah yang berhasil diselesaikan dan status pembayaran biaya kuliah (`Tuition_fees_up_to_date`) merupakan aspek penting yang berkaitan dengan prediksi status mahasiswa. Informasi tersebut dapat menjadi bahan pertimbangan institusi dalam memahami faktor-faktor yang berkaitan dengan keberhasilan akademik dan risiko dropout.
-
-Pengembangan business dashboard diharapkan dapat membantu institusi memahami kondisi mahasiswa melalui visualisasi data yang informatif. Sementara itu, prototype machine learning memungkinkan pengguna memperoleh prediksi status mahasiswa berdasarkan karakteristik yang dimasukkan.
-
-Dengan demikian, proyek ini diharapkan dapat menjadi salah satu pendukung pengambilan keputusan bagi Jaya Jaya Institut, khususnya dalam mengidentifikasi mahasiswa yang berpotensi mengalami dropout dan merancang strategi pendampingan akademik yang lebih tepat sasaran.
 
 ## Rekomendasi Action Items
 
