@@ -52,11 +52,11 @@ FEATURES = [
     "Curricular_units_2nd_sem_enrolled",
     "Tuition_fees_up_to_date",
     "Curricular_units_2nd_sem_grade",
-    "Curricular_units_1st_sem_enrolled",
     "Course",
-    "Fathers_occupation",
-    "Application_mode",
+    "Curricular_units_1st_sem_enrolled",
     "Unemployment_rate",
+    "Curricular_units_1st_sem_grade",
+    "Fathers_occupation"
 ]
 
 
