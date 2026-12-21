@@ -102,7 +102,8 @@ Melalui tahapan data understanding, preprocessing, exploratory data analysis, vi
 Pengembangan model machine learning dengan target klasifikasi Dropout, Enrolled, dan Graduate diharapkan dapat menjadi salah satu pendekatan dalam mendukung deteksi dini mahasiswa yang berpotensi mengalami dropout. Selain itu, business dashboard dapat membantu institusi memahami kondisi mahasiswa melalui visualisasi yang informatif, sedangkan prototype machine learning memungkinkan pengguna memperoleh prediksi status mahasiswa berdasarkan data yang dimasukkan.
 
 ### Rekomendasi Action Items
-
-- 
-- 
-- 
+1. Memprioritaskan pendampingan mahasiswa yang terindikasi berisiko dropout. Institusi dapat menggunakan hasil prediksi model sebagai salah satu dasar untuk mengidentifikasi mahasiswa yang perlu mendapatkan perhatian dan pendampingan khusus, terutama mahasiswa dengan indikasi penurunan performa akademik.
+2. Melakukan pemantauan performa akademik secara berkala. Mengingat fitur jumlah mata kuliah yang berhasil diselesaikan menjadi faktor paling berpengaruh dalam model, institusi perlu memantau perkembangan akademik mahasiswa, termasuk jumlah mata kuliah yang lulus dan nilai yang diperoleh setiap semester.
+3. Memperhatikan status pembayaran biaya kuliah mahasiswa. Karena Tuition_fees_up_to_date memiliki kontribusi yang cukup besar terhadap prediksi, institusi dapat mengidentifikasi mahasiswa yang mengalami kendala pembayaran dan mempertimbangkan pemberian informasi, konsultasi, atau bantuan finansial sesuai kebutuhan.
+4. Meningkatkan kemampuan deteksi dini model. Model selanjutnya dapat dikembangkan dengan mengevaluasi penggunaan fitur yang tersedia sejak semester pertama agar institusi dapat mengidentifikasi mahasiswa berisiko dropout lebih awal tanpa harus menunggu data semester kedua.
+5. Melakukan evaluasi dan pembaruan model secara berkala. Model perlu dievaluasi menggunakan data mahasiswa terbaru untuk memastikan performanya tetap relevan. Perhatian khusus perlu diberikan pada peningkatan recall kelas Dropout agar semakin banyak mahasiswa yang berpotensi tidak menyelesaikan pendidikan dapat teridentifikasi.
