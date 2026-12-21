@@ -34,10 +34,6 @@ except Exception as exc:
     st.error(f"Gagal memuat model: {exc}")
     st.stop()
 
-st.write("Jumlah fitur model:", len(model.feature_names_in_))
-st.write("Fitur pada model:")
-st.write(list(model.feature_names_in_))
-
 
 FEATURES = [
     "Curricular_units_2nd_sem_approved",
@@ -48,13 +44,9 @@ FEATURES = [
     "Course",
     "Curricular_units_1st_sem_enrolled",
     "Unemployment_rate",
-    "Curricular_units_1st_sem_grade",
+    "Application_mode",
     "Fathers_occupation"
 ]
-
-st.write("Fitur pada aplikasi:")
-st.write(FEATURES)
-
 
 application_mode_labels = {
     "1st phase - general contingent": "Tahap 1 - jalur umum",
