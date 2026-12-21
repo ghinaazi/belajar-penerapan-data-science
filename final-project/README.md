@@ -65,8 +65,6 @@ Instalasi library yang digunakan:
 pip install pandas numpy matplotlib seaborn scikit-learn imbalanced-learn joblib streamlit huggingface_hub
 ```
 
-Model dikembangkan menggunakan Scikit-learn versi **1.6.1**.
-
 ## Business Dashboard
 
 Business dashboard dikembangkan untuk menyajikan informasi mengenai karakteristik dan kondisi mahasiswa Jaya Jaya Institut berdasarkan dataset yang digunakan. Dashboard ini bertujuan membantu institusi memahami distribusi status mahasiswa serta memperoleh insight dari berbagai aspek yang berkaitan dengan keberhasilan akademik.
