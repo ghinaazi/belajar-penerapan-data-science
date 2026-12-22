@@ -42,6 +42,7 @@ Dataset memiliki variabel target `Status` yang terdiri atas tiga kategori, yaitu
 - **Dropout**: Mahasiswa yang tidak menyelesaikan pendidikannya.
 - **Enrolled**: Mahasiswa yang masih terdaftar atau sedang menempuh pendidikan.
 - **Graduate**: Mahasiswa yang telah menyelesaikan pendidikan.
+
 Akan tetapi, dalam analisis ini hanya akan digunakan 2 kategori, yaitu Dropout dan Graduate. 
 
 Sumber dataset: https://github.com/dicodingacademy/dicoding_dataset/tree/main/students_performance
