@@ -8,7 +8,7 @@ Tingginya jumlah mahasiswa yang mengalami dropout menjadi salah satu permasalaha
 
 Oleh karena itu, Jaya Jaya Institut ingin mendeteksi sedini mungkin mahasiswa yang berpotensi mengalami dropout agar pihak institusi dapat memberikan perhatian dan bimbingan khusus. Salah satu upaya yang dapat dilakukan adalah memanfaatkan data mahasiswa untuk mengidentifikasi pola dan karakteristik yang berkaitan dengan status akademik mereka.
 
-Melalui pendekatan analisis data dan *machine learning*, proyek ini bertujuan untuk mengembangkan model klasifikasi yang dapat memprediksi status mahasiswa ke dalam tiga kategori, yaitu **Dropout, Enrolled, dan Graduate**. Hasil prediksi diharapkan dapat membantu Jaya Jaya Institut mengidentifikasi mahasiswa yang berisiko mengalami dropout sehingga tindakan pencegahan dan pendampingan dapat dilakukan lebih awal.
+Melalui pendekatan analisis data dan *machine learning*, proyek ini bertujuan untuk mengembangkan model klasifikasi yang dapat memprediksi status mahasiswa ke dalam dua kategori, yaitu **Dropout Graduate**. Hasil prediksi diharapkan dapat membantu Jaya Jaya Institut mengidentifikasi mahasiswa yang berisiko mengalami dropout sehingga tindakan pencegahan dan pendampingan dapat dilakukan lebih awal.
 
 ### Permasalahan Bisnis
 
@@ -121,7 +121,7 @@ Model menggunakan 10 fitur terpilih yang mencakup beberapa aspek, yaitu:
 - Latar belakang pekerjaan orang tua: jenis pekerjaan ayah mahasiswa (Fathers_occupation).
 - Kondisi ekonomi: tingkat pengangguran (Unemployment_rate).
 
-Pengguna dapat memasukkan informasi yang dibutuhkan, kemudian sistem akan memproses input tersebut dan menghasilkan prediksi status mahasiswa ke dalam salah satu dari tiga kategori, yaitu **Dropout, Enrolled, atau Graduate**.
+Pengguna dapat memasukkan informasi yang dibutuhkan, kemudian sistem akan memproses input tersebut dan menghasilkan prediksi status mahasiswa ke dalam salah satu dari dua kategori, yaitu **Dropout atau Graduate**.
 
 ### Cara Menggunakan Prototype
 
