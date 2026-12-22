@@ -110,7 +110,7 @@ Business dashboard dikembangkan untuk menyajikan informasi mengenai karakteristi
 
 Prototype sistem machine learning dikembangkan menggunakan Streamlit untuk melakukan prediksi status mahasiswa berdasarkan karakteristik yang dimasukkan oleh pengguna.
 
-Sistem menggunakan algoritma **SVM** sebagai model terbaik yang telah melalui tahapan preprocessing, seleksi fitur, pelatihan, dan evaluasi menggunakan data historis mahasiswa.
+Sistem menggunakan algoritma **Logistik Regression** sebagai model terbaik yang telah melalui tahapan preprocessing, seleksi fitur, pelatihan, dan evaluasi menggunakan data historis mahasiswa.
 
 Model menggunakan 10 fitur terpilih yang mencakup beberapa aspek, yaitu:
 
@@ -174,7 +174,7 @@ Hasil evaluasi model berdasarkan *classification report* adalah sebagai berikut:
 | **Macro Average** | **0.91** | **0.90** | **0.90** |
 | **Weighted Average** | **0.91** | **0.91** | **0.91** |
 
-Secara keseluruhan, model memperoleh nilai **accuracy sebesar 0.91**, dengan macro average F1-score sebesar 0.91 dan weighted average F1-score sebesar 0.90. Berdasarkan hasil tersebut, model memiliki performa yang baik dalam mengenali kedua kelas. Pada kelas Dropout, model memperoleh recall sebesar 86% dan F1-score sebesar 0.88. Artinya, model mampu mengidentifikasi sekitar 86% mahasiswa yang benar-benar mengalami dropout. Sementara itu, pada kelas Graduate, model memperoleh recall sebesar 94% dan F1-score sebesar 0.93, yang menunjukkan kemampuan lebih tinggi dalam mengenali mahasiswa yang berhasil menyelesaikan pendidikan.
+Secara keseluruhan, model memperoleh nilai **accuracy sebesar 0.91**, dengan macro average F1-score sebesar 0.90 dan weighted average F1-score sebesar 0.91. Berdasarkan hasil tersebut, model memiliki performa yang baik dalam mengenali kedua kelas. Pada kelas Dropout, model memperoleh recall sebesar 86% dan F1-score sebesar 0.88. Artinya, model mampu mengidentifikasi sekitar 86% mahasiswa yang benar-benar mengalami dropout. Sementara itu, pada kelas Graduate, model memperoleh recall sebesar 94% dan F1-score sebesar 0.93, yang menunjukkan kemampuan lebih tinggi dalam mengenali mahasiswa yang berhasil menyelesaikan pendidikan.
 
 Dropout rate di Jaya Jaya Institut adalah sebesar 32.12% (secara keseluruhan) dan 39.15% (jika dibandingkan dengan mahasiswa yang sudah lulus). Berdasarkan hasil Exploratory Data Analysis (EDA), ditemukan beberapa karakteristik mahasiswa yang memiliki keterkaitan dengan status dropout. Karakteristik tersebut dianalisis melalui perbandingan dropout rate berdasarkan masing-masing fitur. Hasil analisis menunjukkan beberapa pola sebagai berikut.
 1. Performa Akademik Rendah
