@@ -192,7 +192,7 @@ Beberapa kategori pekerjaan ayah menunjukkan dropout rate hingga 100%. Namun, ka
 7. Berasal dari Wilayah dengan Tingkat Pengangguran Tertentu
 Mahasiswa dari wilayah dengan tingkat pengangguran rendah memiliki dropout rate sebesar 44,7%, sedikit lebih tinggi dibandingkan kategori sedang (38,4%) dan tinggi (38,3%). Perbedaan ini relatif kecil sehingga belum menunjukkan hubungan yang kuat dengan kecenderungan dropout.
 
-## Rekomendasi Action Items
+### Rekomendasi Action Items
 
 1. **Memprioritaskan pendampingan mahasiswa yang terindikasi berisiko dropout.**  
    Institusi dapat memanfaatkan hasil prediksi model sebagai salah satu dasar untuk mengidentifikasi mahasiswa yang berpotensi mengalami dropout. Mahasiswa yang memperoleh prediksi `Dropout` dapat diprioritaskan untuk mendapatkan pendampingan dan evaluasi lebih lanjut.
