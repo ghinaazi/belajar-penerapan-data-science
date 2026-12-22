@@ -196,12 +196,9 @@ Mahasiswa dari wilayah dengan tingkat pengangguran rendah memiliki dropout rate 
 
 1. **Memprioritaskan pendampingan mahasiswa yang terindikasi berisiko dropout.**  
    Institusi dapat memanfaatkan hasil prediksi model sebagai salah satu dasar untuk mengidentifikasi mahasiswa yang berpotensi mengalami dropout. Mahasiswa yang memperoleh prediksi `Dropout` dapat diprioritaskan untuk mendapatkan pendampingan dan evaluasi lebih lanjut.
-
 2. **Melakukan pemantauan aktivitas dan performa akademik secara berkala.**  
    Mengingat jumlah mata kuliah yang diambil, jumlah mata kuliah yang berhasil diselesaikan, dan nilai akademik menjadi bagian dari fitur penting dalam model, institusi perlu memantau perkembangan akademik mahasiswa setiap semester. Langkah ini dapat membantu mendeteksi lebih awal penurunan performa akademik.
-
 3. **Memperhatikan status pembayaran biaya kuliah mahasiswa.**  
    Status pembayaran biaya kuliah (`Tuition_fees_up_to_date`) menjadi salah satu fitur yang digunakan dalam prediksi. Oleh karena itu, institusi dapat mengidentifikasi mahasiswa yang mengalami kendala pembayaran dan mempertimbangkan pemberian informasi, konsultasi, atau bantuan finansial sesuai kebutuhan.
-
 4. **Melakukan evaluasi dan pembaruan model secara berkala.**  
    Model perlu dievaluasi menggunakan data mahasiswa terbaru untuk memastikan performanya tetap relevan. Perhatian khusus perlu diberikan pada peningkatan recall kelas `Dropout` agar semakin banyak mahasiswa yang berpotensi tidak menyelesaikan pendidikan dapat teridentifikasi.
