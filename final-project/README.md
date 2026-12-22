@@ -42,7 +42,7 @@ Dataset memiliki variabel target `Status` yang terdiri atas tiga kategori, yaitu
 - **Dropout**: Mahasiswa yang tidak menyelesaikan pendidikannya.
 - **Enrolled**: Mahasiswa yang masih terdaftar atau sedang menempuh pendidikan.
 - **Graduate**: Mahasiswa yang telah menyelesaikan pendidikan.
-Akan tetapi, dalam analisis inim hanya akan digunakan 2 kategori, yaitu Dropout dan Graduate. 
+Akan tetapi, dalam analisis ini hanya akan digunakan 2 kategori, yaitu Dropout dan Graduate. 
 
 Sumber dataset: https://github.com/dicodingacademy/dicoding_dataset/tree/main/students_performance
 
@@ -110,7 +110,7 @@ Business dashboard dikembangkan untuk menyajikan informasi mengenai karakteristi
 
 Prototype sistem machine learning dikembangkan menggunakan Streamlit untuk melakukan prediksi status mahasiswa berdasarkan karakteristik yang dimasukkan oleh pengguna.
 
-Sistem menggunakan algoritma **Logistik Regression** sebagai model terbaik yang telah melalui tahapan preprocessing, seleksi fitur, pelatihan, dan evaluasi menggunakan data historis mahasiswa.
+Sistem menggunakan algoritma **Logistic Regression** sebagai model terbaik yang telah melalui tahapan preprocessing, seleksi fitur, pelatihan, dan evaluasi menggunakan data historis mahasiswa.
 
 Model menggunakan 10 fitur terpilih yang mencakup beberapa aspek, yaitu:
 
